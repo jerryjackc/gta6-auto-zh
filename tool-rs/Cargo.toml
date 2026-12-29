@@ -1,0 +1,19 @@
+[package]
+name = "gta6-auto-zh-tool"
+version = "2.0.0"
+edition = "2024"
+description = "GTA6 Auto-ZH 启动前汉化工具（Rust）：启动游戏前对已安装模组做离线简体中文汉化"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+base64 = "0.23.1"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "clipboard", "links"] }
+egui = "0.38.1"
+memchr = "2.8.4"
+rfd = "0.18.0"
+serde_json = "1.0.157"
+ureq = "3.6.1"
+
+[profile.release]
+opt-level = 3
+strip = true
