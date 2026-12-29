@@ -45,6 +45,8 @@ fs.writeFileSync(path.join(stage, 'mods', 'AutoZh', 'README.txt'), `GTA6 Auto-ZH
 - Kerosene 及其扩展页面：向 mods\\Kerosene\\locales\\zh-CN.ini 注入中文词条
 - VISE 界面：向 plugins\\locales\\zh-CN.json 合并中文词条
 - 文件补丁：为自带英文字符串的 Luau 脚本写入中文覆盖层（如 Bank Heist Mod）
+- 二进制补丁：等长替换模组 DLL/ASI 内嵌英文（x3GPS、Florinida FR、VIronMan 等；首次修改前备份为 *.autozh.bak）
+- 内存补丁：DuoMP 联机的 F6 菜单中文（只改进程内 duomp.asi，不改磁盘文件、不影响 DuoMP 启动器校验；并自动在游戏目录 Fonts 准备中文字体，首次准备后需重启一次游戏）
 - 游戏文本标签：通过 ViceHook 的 textLabelSet 替换指定文本标签
 
 游戏内菜单位置：Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH

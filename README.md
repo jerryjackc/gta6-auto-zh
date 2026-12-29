@@ -16,13 +16,14 @@
 | **VISE 菜单 / VISE 插件页面** | 把英文→中文词条合并进 `plugins\locales\zh-CN.json`（已有键不覆盖） |
 | **Luau 脚本类模组**（如 Bank Heist Mod、Redline） | 以 `file-patch` 规则写入纯翻译覆盖层（例如 `scripts\lib\autozh_bhm_zh.luau`）并对脚本做一行接入补丁；支持备份与一键还原 |
 | **二进制内嵌文本 / 字体名**（如 x3GPS、Florinida FR、VIronMan） | 以 `binary-patch` 规则原地替换等长 ASCII/UTF-16LE 字符串（支持 `offset` 偏移直写，不改变文件长度与偏移；自动备份 `*.autozh.bak`） |
+| **DuoMP 联机模组 F6 菜单** | 以 `memory_only` 的 `binary-patch` 规则只在进程内等长替换 `mods\duomp\shvi\plugins\duomp.asi` 的界面文本（不改磁盘文件，不影响 DuoMP 启动器校验；按文本模式匹配，DuoMP 自动更新后仍尽量生效）；同时自动把系统中文字体复制到游戏目录 `Fonts\`，让 SHVI 覆盖层能渲染中文（首次准备字体后需重启一次游戏） |
 | **游戏文本标签** | 运行时通过 ViceHook `textLabelSet` 替换语言包中的标签（`game-labels` 类型） |
 | **以后新装的模组** | 语言包按“模组/文件是否存在”自动检测；模组重装后下次启动或点“立即应用”即可重新套用中文 |
 
 - 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
 - 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
 - 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
-- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、**Kerosene-multiplayer / Kerosene Multi 1.5.0（111 条页面/聊天/语音/小组件/热键文本）**、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、x3GPS 0.4.0 原生菜单全量中文、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**。
+- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、**Kerosene-multiplayer / Kerosene Multi 1.5.0（111 条页面/聊天/语音/小组件/热键文本）**、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、x3GPS 0.4.0 原生菜单全量中文、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**、**DuoMP 0.4.8 F6 菜单（110 条菜单/状态/错误提示内存补丁 + SHVI 覆盖层中文字体支持）**。
 
 ## 安装
 
@@ -34,6 +35,7 @@
    - `mods\AutoZh\pack\manifest.json`
    - `mods\AutoZh\README.txt`
 4. 启动游戏。首次安装后建议进一次游戏再重启（或按 ViceHook 重载键）让 Kerosene 重新读取 `zh-CN.ini`。
+   如果装了 DuoMP：Auto-ZH 会自动在游戏根目录 `Fonts\` 准备中文字体（`segoeui.ttf` / `segoeuib.ttf` / `bahnschrift.ttf`，取自系统微软雅黑），这些字体在 DuoMP 的 SHVI 覆盖层启动时加载，因此首次自动准备后请再重启一次游戏，F6 菜单中文才会正常显示。
 
 ### 依赖
 
