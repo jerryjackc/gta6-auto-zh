@@ -1172,6 +1172,12 @@ static void scriptMain() {
     if (doApply && g_autoTried.compare_exchange_strong(expected, true)) {
         applyAll(false);
     }
+    // Development / CI hook: test the online pack update without clicking the menu.
+    if (_wgetenv(L"GTA6AUTOZH_UPDATE_TEST")) {
+        std::string res = updatePackAndApply();
+        logMsg("update test: " + res);
+        if (res.rfind("UPDATE_OK:", 0) == 0) logMsg("update test apply: " + applyAll(false));
+    }
 
     const int page = menuPageAdd(g_module, MOD_NAME);
     if (page) {
