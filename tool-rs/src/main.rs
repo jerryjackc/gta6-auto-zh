@@ -930,9 +930,17 @@ pub fn restore(game_dir: &Path) -> String {
 // 在线更新语言包（Gitee 优先，GitHub 备用）
 // ---------------------------------------------------------------------------
 
-fn http_get_bytes(url: &str) -> Result<Vec<u8>, String> {
-    let mut res = ureq::get(url)
-        .header("User-Agent", "GTA6AutoZhTool")
+fn http_get_bytes(url: &str, timeout_secs: u64) -> Result<Vec<u8>, String> {
+    // 每次请求都新建 agent（独立连接）并加超时，避免某个源卡住或连接复用异常。
+    let config = ureq::Agent::config_builder()
+        .timeout_global(Some(std::time::Duration::from_secs(timeout_secs)))
+        .timeout_connect(Some(std::time::Duration::from_secs(10)))
+        .build();
+    let agent: ureq::Agent = config.into();
+    let mut res = agent
+        .get(url)
+        .header("User-Agent", "Mozilla/5.0 GTA6AutoZhTool/2.0")
+        .header("Accept", "*/*")
         .call()
         .map_err(|e| format!("{}: {}", url, e))?;
     let mut out = Vec::new();
@@ -941,35 +949,48 @@ fn http_get_bytes(url: &str) -> Result<Vec<u8>, String> {
 }
 
 pub fn update_online(log: &mut dyn FnMut(&str)) -> String {
+    // 1) 依次尝试各源获取 manifest.json（Gitee 优先，GitHub 备用）
     let mut last_err = String::new();
+    let mut mf_text = String::new();
+    let mut version = String::new();
+    let mut files: Vec<String> = Vec::new();
     for base in PACK_RAW_BASES {
         let mf_url = format!("{}manifest.json", base);
         log(&format!("尝试语言包源: {}", base));
-        let mf_bytes = match http_get_bytes(&mf_url) {
+        let mf_bytes = match http_get_bytes(&mf_url, 20) {
             Ok(b) => b,
             Err(e) => {
                 last_err = e;
                 continue;
             }
         };
-        let mf_text = String::from_utf8_lossy(&mf_bytes).to_string();
-        let manifest: serde_json::Value = match serde_json::from_str(&mf_text) {
+        let text = String::from_utf8_lossy(&mf_bytes).to_string();
+        let manifest: serde_json::Value = match serde_json::from_str(&text) {
             Ok(v) => v,
             Err(e) => {
                 last_err = format!("manifest 解析失败: {}", e);
                 continue;
             }
         };
-        let version = json_str(&manifest, "version", "").to_string();
-        let files: Vec<String> = manifest
+        let v = json_str(&manifest, "version", "").to_string();
+        let fs: Vec<String> = manifest
             .get("files")
             .and_then(|f| f.as_array())
             .map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect())
             .unwrap_or_default();
-        if files.is_empty() {
+        if fs.is_empty() {
             last_err = "manifest 缺少 files".to_string();
             continue;
         }
+        mf_text = text;
+        version = v;
+        files = fs;
+        break;
+    }
+    if files.is_empty() {
+        return format!("更新失败: {}", last_err);
+    }
+    {
         let tmp = appdata_dir().join("pack_download");
         let _ = fs::remove_dir_all(&tmp);
         let mut ok = fs::create_dir_all(tmp.join("packs")).is_ok();
@@ -979,42 +1000,61 @@ pub fn update_online(log: &mut dyn FnMut(&str)) -> String {
         let mut n = 0usize;
         if ok {
             for rel in &files {
-                let url = format!("{}{}", base, rel);
-                log(&format!("下载 {} ...", rel));
-                match http_get_bytes(&url) {
-                    Ok(bytes) => {
-                        let dst = tmp.join(rel.replace('/', "\\"));
-                        if let Some(parent) = dst.parent() {
-                            let _ = fs::create_dir_all(parent);
+                // 2) 每个文件都按源顺序尝试（每个源最多 2 轮），Gitee 失败自动回退 GitHub
+                let mut done = false;
+                let mut last_file_err = String::new();
+                for attempt in 0..2 {
+                    for (bi, base) in PACK_RAW_BASES.iter().enumerate() {
+                        let url = format!("{}{}", base, rel);
+                        if attempt == 0 && bi == 0 {
+                            log(&format!("下载 {} ...", rel));
                         }
-                        if fs::write(&dst, &bytes).is_err() {
-                            ok = false;
-                            last_err = format!("写入失败 {}", rel);
-                            break;
+                        match http_get_bytes(&url, 30) {
+                            Ok(bytes) => {
+                                let dst = tmp.join(rel.replace('/', "\\"));
+                                if let Some(parent) = dst.parent() {
+                                    let _ = fs::create_dir_all(parent);
+                                }
+                                if fs::write(&dst, &bytes).is_err() {
+                                    last_file_err = format!("写入失败 {}", rel);
+                                } else {
+                                    done = true;
+                                }
+                                break;
+                            }
+                            Err(e) => {
+                                last_file_err = e;
+                                if !(attempt == 0 && bi == 0) {
+                                    log(&format!("  源失败，换下一个源: {}", rel));
+                                }
+                            }
                         }
-                        n += 1;
                     }
-                    Err(e) => {
-                        ok = false;
-                        last_err = e;
+                    if done {
                         break;
                     }
+                    std::thread::sleep(std::time::Duration::from_millis(300));
                 }
+                if !done {
+                    ok = false;
+                    last_err = format!("{} ({})", last_file_err, rel);
+                    break;
+                }
+                n += 1;
             }
         }
-        if !ok {
-            let _ = fs::remove_dir_all(&tmp);
-            continue;
-        }
-        let dl = downloaded_pack_dir();
-        let _ = fs::remove_dir_all(&dl);
-        if copy_dir(&tmp, &dl).is_err() {
+        if ok && n == files.len() {
+            let dl = downloaded_pack_dir();
+            let _ = fs::remove_dir_all(&dl);
+            if copy_dir(&tmp, &dl).is_ok() {
+                let _ = fs::remove_dir_all(&tmp);
+                return format!("{}（{} 个文件）", version, n);
+            }
             last_err = "复制语言包失败".to_string();
-            let _ = fs::remove_dir_all(&tmp);
-            continue;
+        } else if last_err.is_empty() {
+            last_err = "部分文件下载失败".to_string();
         }
         let _ = fs::remove_dir_all(&tmp);
-        return format!("{}（{} 个文件）", version, n);
     }
     format!("更新失败: {}", last_err)
 }
@@ -1308,7 +1348,7 @@ fn main() {
         println!("{}", restore(Path::new(&args[2])));
         return;
     }
-    if args.len() >= 3 && args[1] == "--update" {
+    if args.len() >= 2 && args[1] == "--update" {
         let r = update_online(&mut |m| println!("{}", m));
         println!("{}", r);
         return;
