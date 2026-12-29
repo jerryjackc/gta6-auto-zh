@@ -1,4 +1,4 @@
-GTA6 Auto-ZH 启动前汉化工具 v2.0.0（Rust 版，GTA6AutoZhTool.exe）
+GTA6 Auto-ZH 启动前汉化工具 v2.0.1（Rust 版，GTA6AutoZhTool.exe）
 ================================================================
 
 这是一个用 Rust 编写的独立图形界面小软件：在启动游戏之前，直接把已安装的 GTA6 模组界面汉化成简体中文。
@@ -52,3 +52,5 @@ Gitee 连不上时自动回退到 GitHub（jerryjackc/gta6-auto-zh）。
 - GitHub: https://github.com/jerryjackc/gta6-auto-zh
 源码位于 tool-rs/ 目录（Rust），可用 build_release.bat 或 cargo build --release 重新编译。
 许可：GPL-3.0-or-later
+
+补充：DuoMP 加载存档提示（Loading ... story）出现时，先按 F6 关闭 DuoMP 菜单，再按 Enter 即可隐藏提示；或按提示用 Alt+F4 关闭并重启游戏读取最新剧情存档。

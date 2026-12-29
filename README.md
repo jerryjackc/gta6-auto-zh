@@ -202,7 +202,7 @@
 除了游戏内插件，本仓库还提供一个用 **Rust** 编写的独立 GUI 软件 **GTA6AutoZhTool.exe**（源码在 `tool-rs/`，后续更新都用 Rust）：
 在启动游戏之前，由用户自己选择游戏目录，把已安装模组的文件直接改好——避免进入游戏后才注入、文件被占用或加载时机不确定造成的汉化失败。
 
-- 下载：Releases 中的 `GTA6AutoZhTool-v2.0.0-rust.zip`（含 exe + pack + 使用说明.txt，无需安装，需要 Windows 10/11）。
+- 下载：Releases 中的 `GTA6AutoZhTool-v2.0.1-rust.zip`（含 exe + pack + 使用说明.txt，无需安装，需要 Windows 10/11）。
 - Gitee 镜像：<https://gitee.com/jerryjackc/gta6-auto-zh>（国内下载/检索更快；工具的“在线更新语言包”会**优先从 Gitee** 拉取 `pack/`，失败再自动回退 GitHub）。
 - 功能：Kerosene 词条注入并设为 zh-CN、VISE 词条合并、Luau 文件补丁（Bank Heist / Redline）、x3GPS / Florinida FR / VIronMan 二进制等长替换、
   DuoMP F6 菜单（`duomp.asi` 与 `duomp.dll` 同步修改保持字节一致，启动器仍显示“准备就绪”）+ `shvi_core.dll` 菜单中文字体修复、

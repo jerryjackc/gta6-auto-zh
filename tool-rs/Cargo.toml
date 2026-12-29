@@ -1,6 +1,6 @@
 [package]
 name = "gta6-auto-zh-tool"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 description = "GTA6 Auto-ZH 启动前汉化工具（Rust）：启动游戏前对已安装模组做离线简体中文汉化"
 license = "GPL-3.0-or-later"

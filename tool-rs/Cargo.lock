@@ -870,7 +870,7 @@ dependencies = [
 
 [[package]]
 name = "gta6-auto-zh-tool"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "base64",
  "eframe",

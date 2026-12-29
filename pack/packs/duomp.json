@@ -2,14 +2,31 @@
   "schema": 1,
   "type": "binary-patch",
   "id": "duomp-zh",
-  "name": "DuoMP 0.4.8 F6 菜单简体中文（内存二进制补丁）",
-  "description": "仅对已加载的 duomp.asi 做内存补丁，不改磁盘文件，不影响 DuoMP 启动器完整性校验；按模式匹配应用，DuoMP 自动更新后仍会尽力套用，新出现的词条会回退为英文。",
+  "name": "DuoMP 0.4.8 F6 菜单 / 加载提示简体中文（内存二进制补丁 v2）",
+  "description": "对 duomp.asi（及 duomp.dll）做等长替换：菜单项、状态反馈、加载存档遮罩、连接提示；兼容原版与第一版汉化文件。",
   "memory_only": true,
+  "patch_version": 2,
   "detect": [
     "mods/duomp/shvi/plugins/duomp.asi"
   ],
   "translations": {
-    "Copy join code": "复制代码",
+    "There's a new join code: Copy join code gets it. Old codes don't work any more": "新邀请码已生成: 用菜单的复制代码获取, 旧邀请码已失效",
+    "The new join code is copied. Old codes don't work any more": "新邀请码已复制, 旧邀请码已失效",
+    "Your own saves are kept: F6, Put my own saves back": "你的存档保留: 按F6选恢复我的存档",
+    "Close the game with Alt+F4 and start it again: you'll load into ": "用 Alt+F4 关闭游戏并重新启动, 将会载入 ",
+    "Then load the newest story save. Duomp joins them again by itself": "然后读取最新的剧情存档, Duomp 会自动重新加入",
+    "Your friend plays in their own story: ": "好友正在玩自己的剧情: ",
+    "no story save yet: save your game first": "暂无剧情存档: 请先保存游戏",
+    "Nothing was changed. It tries again when you join again": "没有改动任何内容, 再次加入时会重试",
+    "Checking the save...": "检查存档中...",
+    "Getting their save: ": "获取存档: ",
+    "Couldn't get it: ": "获取失败: ",
+    "'s story...": "存档...",
+    "'s story: ": "存档: ",
+    "'s story": " 存档",
+    "Your own saves are kept": "你的存档会保留",
+    "Enter hides this": "回车隐藏",
+    "Loading ": "加载  ",
     "Rejoin last game": "重连上次",
     "Join with copied code": "粘贴代码加入",
     "Teleport to friend": "传送到好友",
@@ -163,8 +180,113 @@
     },
     {
       "path": "mods/duomp/shvi/plugins/duomp.asi",
-      "from_base64": "Q29weSBqb2luIGNvZGU=",
-      "to_base64": "5aSN5Yi25Luj56CBICA="
+      "from_base64": "SLlvaW4gY29kZUiJSAZIuUNvcHkgam9p",
+      "to_base64": "SLkAAKPnoIEgIEiJSAZIueWkjeWItuS7"
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "SLlpZWQgY29kZUiJSA0=",
+      "to_base64": "SLmKoOWFpSAgIEiJSA0="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "SLh0aGUgcmFjZUiJQQVIuFN0b3AgdGhl",
+      "to_base64": "SLgAAACU6LWbIEiJQQVIuOWBnOatouav"
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "VGhlcmUncyBhIG5ldyBqb2luIGNvZGU6IOWkjeWItuS7o+eggSAgIGdldHMgaXQuIE9sZCBjb2RlcyBkb24ndCB3b3JrIGFueSBtb3Jl",
+      "to_base64": "5paw6YKA6K+356CB5bey55Sf5oiQOiDnlKjoj5zljZXnmoTlpI3liLbku6PnoIHojrflj5YsIOaXp+mCgOivt+eggeW3suWkseaViCAg"
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "WW91ciBvd24gc2F2ZXMgYXJlIGtlcHQ6IEY2LCDmgaLlpI3miJHnmoTlrZjmoaMgICA=",
+      "to_base64": "5L2g55qE5a2Y5qGj5L+d55WZOiDmjIlGNumAieaBouWkjeaIkeeahOWtmOahoyAgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "VGhlcmUncyBhIG5ldyBqb2luIGNvZGU6IENvcHkgam9pbiBjb2RlIGdldHMgaXQuIE9sZCBjb2RlcyBkb24ndCB3b3JrIGFueSBtb3Jl",
+      "to_base64": "5paw6YKA6K+356CB5bey55Sf5oiQOiDnlKjoj5zljZXnmoTlpI3liLbku6PnoIHojrflj5YsIOaXp+mCgOivt+eggeW3suWkseaViCAg"
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "VGhlIG5ldyBqb2luIGNvZGUgaXMgY29waWVkLiBPbGQgY29kZXMgZG9uJ3Qgd29yayBhbnkgbW9yZQ==",
+      "to_base64": "5paw6YKA6K+356CB5bey5aSN5Yi2LCDml6fpgoDor7fnoIHlt7LlpLHmlYggICAgICAgICAgICAgIA=="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "WW91ciBvd24gc2F2ZXMgYXJlIGtlcHQ6IEY2LCBQdXQgbXkgb3duIHNhdmVzIGJhY2s=",
+      "to_base64": "5L2g55qE5a2Y5qGj5L+d55WZOiDmjIlGNumAieaBouWkjeaIkeeahOWtmOahoyAgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "Q2xvc2UgdGhlIGdhbWUgd2l0aCBBbHQrRjQgYW5kIHN0YXJ0IGl0IGFnYWluOiB5b3UnbGwgbG9hZCBpbnRvIA==",
+      "to_base64": "55SoIEFsdCtGNCDlhbPpl63muLjmiI/lubbph43mlrDlkK/liqgsIOWwhuS8mui9veWFpSAgICAgICAgICAgIA=="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "VGhlbiBsb2FkIHRoZSBuZXdlc3Qgc3Rvcnkgc2F2ZS4gRHVvbXAgam9pbnMgdGhlbSBhZ2FpbiBieSBpdHNlbGY=",
+      "to_base64": "54S25ZCO6K+75Y+W5pyA5paw55qE5Ymn5oOF5a2Y5qGjLCBEdW9tcCDkvJroh6rliqjph43mlrDliqDlhaUgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "WW91ciBmcmllbmQgcGxheXMgaW4gdGhlaXIgb3duIHN0b3J5OiA=",
+      "to_base64": "5aW95Y+L5q2j5Zyo546p6Ieq5bex55qE5Ymn5oOFOiAgICAgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "bm8gc3Rvcnkgc2F2ZSB5ZXQ6IHNhdmUgeW91ciBnYW1lIGZpcnN0",
+      "to_base64": "5pqC5peg5Ymn5oOF5a2Y5qGjOiDor7flhYjkv53lrZjmuLjmiI8g"
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "Tm90aGluZyB3YXMgY2hhbmdlZC4gSXQgdHJpZXMgYWdhaW4gd2hlbiB5b3Ugam9pbiBhZ2Fpbg==",
+      "to_base64": "5rKh5pyJ5pS55Yqo5Lu75L2V5YaF5a65LCDlho3mrKHliqDlhaXml7bkvJrph43or5UgICAgIA=="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "Q2hlY2tpbmcgdGhlIHNhdmUuLi4=",
+      "to_base64": "5qOA5p+l5a2Y5qGj5LitLi4uICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "R2V0dGluZyB0aGVpciBzYXZlOiA=",
+      "to_base64": "6I635Y+W5a2Y5qGjOiAgICAgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "Q291bGRuJ3QgZ2V0IGl0OiA=",
+      "to_base64": "6I635Y+W5aSx6LSlOiAgICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "J3Mgc3RvcnkuLi4=",
+      "to_base64": "5a2Y5qGjLi4uICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "J3Mgc3Rvcnk6IA==",
+      "to_base64": "5a2Y5qGjOiAgIA=="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "J3Mgc3Rvcnk=",
+      "to_base64": "IOWtmOahoyA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "WW91ciBvd24gc2F2ZXMgYXJlIGtlcHQ=",
+      "to_base64": "5L2g55qE5a2Y5qGj5Lya5L+d55WZICA="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "RW50ZXIgaGlkZXMgdGhpcw==",
+      "to_base64": "5Zue6L2m6ZqQ6JePICAgIA=="
+    },
+    {
+      "path": "mods/duomp/shvi/plugins/duomp.asi",
+      "from_base64": "TG9hZGluZyA=",
+      "to_base64": "5Yqg6L29ICA="
     },
     {
       "path": "mods/duomp/shvi/plugins/duomp.asi",

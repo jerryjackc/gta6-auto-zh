@@ -14,7 +14,7 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 const APP_NAME: &str = "GTA6 Auto-ZH 启动前汉化工具";
-const APP_VERSION: &str = "2.0.0";
+const APP_VERSION: &str = "2.0.1";
 const PACK_RAW_BASES: &[&str] = &[
     "https://gitee.com/jerryjackc/gta6-auto-zh/raw/main/pack/",
     "https://raw.githubusercontent.com/jerryjackc/gta6-auto-zh/main/pack/",
