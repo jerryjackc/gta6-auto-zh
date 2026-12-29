@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "type": "binary-patch",
+  "id": "x3gps-zh",
+  "name": "x3GPS 0.4.0 简体中文（原生菜单二进制补丁）",
+  "description": "把 x3GPS.dll 内的 UTF-16LE 界面字符串原位替换为等长简体中文；不改长度与偏移，自动备份为 x3GPS.dll.autozh.bak。",
+  "detect": [
+    "mods/x3GPS.dll"
+  ],
+  "patches": [
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RABlAGYAYQB1AGwAdAAAAA==",
+      "to_base64": "2J6kiwAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UwBtAGEAcgB0AAAA",
+      "to_base64": "emb9gAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UwBoAG8AcgB0AGUAcwB0AAAA",
+      "to_base64": "AGftdwAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TABlAGcAYQBsAAAA",
+      "to_base64": "CFTVbAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TwBmAGYAAAA=",
+      "to_base64": "c1HtlQAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QgBpAGMAeQBjAGwAZQBzACwAIABzAGMAbwBvAHQAZQByAHMAAAA=",
+      "to_base64": "6oFMiGaPATAPjn9nZo8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQBsAHcAYQB5AHMAAAA=",
+      "to_base64": "y1nIfgAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBvAHUAdABlAAAA",
+      "to_base64": "742/fgAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "VwBoAGkAdABlAAAA",
+      "to_base64": "fXZyggAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "WQBlAGwAbABvAHcAAAA=",
+      "to_base64": "xJ5yggAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TwByAGEAbgBnAGUAAAA=",
+      "to_base64": "WWpyggAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBlAGQAAAA=",
+      "to_base64": "on5yggAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UABpAG4AawAAAA==",
+      "to_base64": "iXxyggAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UAB1AHIAcABsAGUAAAA=",
+      "to_base64": "K31yggAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QgBsAHUAZQAAAA==",
+      "to_base64": "3YRyggAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RwByAGUAZQBuAAAA",
+      "to_base64": "/35yggAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBhAGMAZQAgAHAAaQBuAGsAAAA=",
+      "to_base64": "3nofkIl8AAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBvAHUAdABlAHMAAAA=",
+      "to_base64": "742/fr6Lbn8AAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQByAHIAbwB3AHMAAAA=",
+      "to_base64": "rXs0WQAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "VAB1AHIAbgBzAAAA",
+      "to_base64": "bI8vXwAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TQBpAG4AaQBtAGEAcAAAAA==",
+      "to_base64": "D1wwV/5WAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UAByAGUAcwBlAHQAAAA=",
+      "to_base64": "hJi+iwAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UwBlAHQAcwAgAHQAaABlACAAdABoAHIAZQBlACAAcwB3AGkAdABjAGgAZQBzACAAYgBlAGwAbwB3ACAAdABvAGcAZQB0AGgAZQByAC4AIABEAGUAZgBhAHUAbAB0ACAAbABlAGEAdgBlAHMAIAByAG8AdQB0AGUAcwAgAHQAbwAgAHQAaABlACAAZwBhAG0AZQAuAAAA",
+      "to_base64": "DFT2Zb6Lbn8LTrllCU4qTgBfc1ECMNiepIukTtl+OG4PYsSJElLvjb9+AjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "VwByAG8AbgBnAC0AdwBhAHkAIAByAG8AYQBkAHMAAAA=",
+      "to_base64": "BpBMiFOQ740AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBvAHUAdABlAHMAIABtAGEAeQAgAGcAbwAgAGEAZwBhAGkAbgBzAHQAIABvAG4AZQAtAHcAYQB5ACAAcwB0AHIAZQBlAHQAcwAuAAAA",
+      "to_base64": "QVG4i++Nv34GkEyIVVNMiFOQAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QgBlAHQAdABlAHIAIABzAGkAZABlACAAbwBmACAAdABoAGUAIABwAGkAbgAAAA==",
+      "to_base64": "CZDpYgdosIv0ZhhPAE6nTwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RwBvAGUAcwAgAHQAbwAgAGEAIABzAHAAbwB0ACAAYQAgAGYAZQB3ACAAbQBlAHQAcgBlAHMAIABmAHIAbwBtACAAeQBvAHUAcgAgAHAAaQBuACAAdwBoAGUAbgAgAHQAaABlACAAdwBhAHkAIAB0AGgAZQByAGUAIABpAHMAIABtAHUAYwBoACAAcwBoAG8AcgB0AGUAcgAuAAAA",
+      "to_base64": "U1/udoR2MFe5ZRFUDmY+ZvRm7Xf2ZQz//FsqgjBS3Y0HaLCL4FFzfIR2TU9ufwIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UwBoAG8AcgB0AGUAcwB0ACAAZABpAHMAdABhAG4AYwBlAAAA",
+      "to_base64": "CWPdjbt5AGftdwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UABsAGEAbgBzACAAYgB5ACAAbQBlAHQAcgBlAHMALgAgAE8AZgBmACAAcABsAGEAbgBzACAAYgB5ACAAdABpAG0AZQAsACAAYQBzACAAdABoAGUAIABnAGEAbQBlACAAZABvAGUAcwAuAAAA",
+      "to_base64": "CWNzfHBlxIkSUhv/c1HtlRlSCWP2ZfSVxIkSUgj/DFQ4bg9iCf8CMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQB2AG8AaQBkACAAaABpAGcAaAB3AGEAeQBzAAAA",
+      "to_base64": "f5AAX9iaH5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "SwBlAGUAcABzACAAcgBvAHUAdABlAHMAIABvAGYAZgAgAGgAaQBnAGgAdwBhAHkAcwAsACAAdQBuAGwAZQBzAHMAIAB0AGgAZQByAGUAIABpAHMAIABuAG8AIABvAHQAaABlAHIAIAB3AGEAeQAuAAAA",
+      "to_base64": "PVzPkQ1OcI3Ymh+QDP9kll6X4GV2UYNb742/fgIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UgBvAHUAdABlACAAYQByAHIAbwB3AHMAAAA=",
+      "to_base64": "742/fq17NFkAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQByAHIAbwB3AHMAIABvAG4AIAB0AGgAZQAgAHIAbwBhAGQAIABhAGwAbwBuAGcAIAB5AG8AdQByACAAcgBvAHUAdABlACwAIAB3AGgAaQBsAGUAIAB5AG8AdQAgAGQAcgBpAHYAZQAuAAAA",
+      "to_base64": "fpp2mvZlKFfvjWKXCk4+Zjp5v2zvjb9+hHatezRZAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QwBvAGwAbwB1AHIAAAA=",
+      "to_base64": "nJhyggAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "VABoAGUAIABhAHIAcgBvAHcAcwAnACAAYwBvAGwAbwB1AHIALgAgAFIAbwB1AHQAZQAgAGkAcwAgAHQAaABlACAAYwBvAGwAbwB1AHIAIABvAGYAIAB0AGgAZQAgAG0AaQBuAGkAbQBhAHAAJwBzACAAbABpAG4AZQAuAAAA",
+      "to_base64": "rXs0WZyYcoICMBwg742/fh0gf08odQ9cMFf+Vu+Nv36cmHKCAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UwBwAGEAYwBpAG4AZwAAAA==",
+      "to_base64": "9JXdjQAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RgByAG8AbQAgAG8AbgBlACAAYQByAHIAbwB3ACAAdABvACAAdABoAGUAIABuAGUAeAB0AC4AIABXAGkAZABlAHIAIABzAHAAYQBjAGkAbgBnACAAbABlAHQAcwAgAHQAaABlAG0AIAByAGUAYQBjAGgAIABmAHUAcgB0AGgAZQByAC4AAAA=",
+      "to_base64": "+Ha7kK17NFmEdt2Nu3kb//SV3Y2KjSdZDP/2XjhPio3cjwIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RABpAHMAdABhAG4AYwBlAAAA",
+      "to_base64": "3Y27eQAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "SABvAHcAIABmAGEAcgAgAGEAaABlAGEAZAAgAHQAaABlACAAYQByAHIAbwB3AHMAIAByAGUAYQBjAGgALgAgAEEAdAAgADUAIABtACAAcwBwAGEAYwBpAG4AZwAgAHQAaABlACAAZwBhAG0AZQAgAGgAYQBzACAAZQBuAG8AdQBnAGgAIABmAG8AcgAgADMAMgAwACAAbQAuAAAA",
+      "to_base64": "rXs0WRFUTVL2XjhPhHbdjbt5G/81ACAAc3z0ld2NOG4PYgBnGlnQY5tPIAAzADIAMAAgAHN8AjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "UAB1AGwAcwBlAAAA",
+      "to_base64": "CYGyUQAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQAgAHcAYQB2AGUAIAByAHUAbgBzACAAYQBsAG8AbgBnACAAdABoAGUAIABhAHIAcgBvAHcAcwAsACAAYQB3AGEAeQAgAGYAcgBvAG0AIAB5AG8AdQAuACAATwBmAGYAIABrAGUAZQBwAHMAIAB0AGgAZQBtACAAcwB0AGkAbABsAC4AAAA=",
+      "to_base64": "SVHibL9srXs0WRFUFllBbahSG/9zUe2VGVLdTwFjWZdiawIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TwBuACAAbQBpAHMAcwBpAG8AbgAgAHIAbwB1AHQAZQBzAAAA",
+      "to_base64": "+06hUu+Nv34AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQByAHIAbwB3AHMAIABhAGwAbwBuAGcAIABhACAAbQBpAHMAcwBpAG8AbgAnAHMAIAByAG8AdQB0AGUAIAB0AG8AbwAsACAAdwBoAGUAbgAgAHkAbwB1ACAAaABhAHYAZQAgAG4AbwAgAHcAYQB5AHAAbwBpAG4AdAAgAG8AZgAgAHkAbwB1AHIAIABvAHcAbgAuAAAA",
+      "to_base64": "oWwJZ+qB8V2EdgdosIv2ZQz/X04oV/tOoVLvjb9+Ck4+Zjp5rXs0WQIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TQBpAHMAcwBpAG8AbgAgAGMAbwBsAG8AdQByAAAA",
+      "to_base64": "+06hUpyYcoIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "VABoAGUAIABhAHIAcgBvAHcAcwAnACAAYwBvAGwAbwB1AHIAIABvAG4AIABhACAAbQBpAHMAcwBpAG8AbgAnAHMAIAByAG8AdQB0AGUALgAAAA==",
+      "to_base64": "+06hUu+Nv34KToR2rXs0WZyYcoICMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RgBsAG8AYQB0AGkAbgBnACAAYQByAHIAbwB3AHMAAAA=",
+      "to_base64": "rGBuba17NFkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQByAHIAbwB3AHMAIABpAG4AIAB0AGgAZQAgAGEAaQByACAAbwB2AGUAcgAgAHQAaABlACAAdAB1AHIAbgBzACAAYQBoAGUAYQBkAC4AAAA=",
+      "to_base64": "KFdzUwZcMFJlZ4R2bI8vXwpOuWWsYG5tPmY6ea17NFkCMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "QQB1AHQAbwBtAGEAdABpAGMAIAB0AHUAcgBuACAAcwBpAGcAbgBhAGwAcwAAAA==",
+      "to_base64": "6oGoUmyPEVRvcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "WQBvAHUAcgAgAHYAZQBoAGkAYwBsAGUAIABzAGkAZwBuAGEAbABzACAAYgB5ACAAaQB0AHMAZQBsAGYAIABiAGUAZgBvAHIAZQAgAGEAIAB0AHUAcgBuACAAbwBuACAAdABoAGUAIAByAG8AdQB0AGUALgAAAA==",
+      "to_base64": "Zo+GjyhX742/fmyPL19NUuqBqFJTYmyPEVRvcAIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "WgBvAG8AbQAgAG8AbgAgAGYAbwBvAHQAAAA=",
+      "to_base64": "ZWtMiCl/PmUAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "MQAwADAAJQAgAGkAcwAgAHQAaABlACAAZwBhAG0AZQAnAHMAIABvAHcAbgAuACAASABpAGcAaABlAHIAIABpAHMAIABjAGwAbwBzAGUAcgAsACAAbABvAHcAZQByACAAcwBoAG8AdwBzACAAbQBvAHIAZQAgAG8AZgAgAHQAaABlACAAbQBhAHAALgAAAA==",
+      "to_base64": "MQAwADAAJQAgADpOOG4PYtiepIsb/4qN2JqKjdGPDP+KjU5PxonOkYqNJ1kCMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "WgBvAG8AbQAgAHcAaABpAGwAZQAgAGQAcgBpAHYAaQBuAGcAAAA=",
+      "to_base64": "fpp2mil/PmUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "TgBvAHcAIABhACAAbQBpAHgAIABvAGYAIAB5AG8AdQByACAAbwB3AG4ALgAgAAAA",
+      "to_base64": "U19NUjpO6oGaW0lOxH4IVAIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "RABvAGUAcwAgAG4AbwB0AGgAaQBuAGcAIAB3AGgAaQBsAGUAIAAlAGwAcwAgAGkAcwAgAG8AZgBmAC4AAAA=",
+      "to_base64": "JQBsAHMAIABzUe2V9mXgZUhlAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    {
+      "path": "mods/x3GPS.dll",
+      "from_base64": "kSGTISAAbQBvAHYAZQAgACAAIAAgACAAkCGSISAAYwBoAGEAbgBnAGUAIAAgACAAIAAgAFEAIABFACAAdABhAGIAcwAgACAAIAAgACAAJQBsAHMAIABjAGwAbwBzAGUAAAA=",
+      "to_base64": "kSGTIft5qFIgACAAkCGSIQdSYmMgACAAUQAvAEUAB2h+e3WYIAAgACUAbABzAHNR7ZUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    }
+  ]
+}

@@ -487,6 +487,86 @@ static size_t applyViseLocale(const Json& strings, std::string& warn) {
     return count;
 }
 
+static bool decodeBase64(const std::string& in, std::string& out) {
+    auto val = [](unsigned char c) -> int {
+        if (c >= 'A' && c <= 'Z') return c - 'A';
+        if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+        if (c >= '0' && c <= '9') return c - '0' + 52;
+        if (c == '+') return 62;
+        if (c == '/') return 63;
+        return -1;
+    };
+    out.clear();
+    int buf = 0, bits = 0;
+    for (unsigned char c : in) {
+        if (c == '=' || c == '\r' || c == '\n' || c == ' ' || c == '\t') continue;
+        int v = val(c);
+        if (v < 0) return false;
+        buf = (buf << 6) | v;
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out += (char)((buf >> bits) & 0xFF);
+        }
+    }
+    return true;
+}
+
+// Patch a binary file in place. from_base64/to_base64 must decode to the same byte length
+// so internal offsets and string references inside the binary stay valid.
+static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string& info) {
+    std::string packName = pack.str("name", pack.str("id", "binary-patch"));
+    if (const Json* detect = pack.get("detect")) {
+        if (detect->isArray()) {
+            for (const auto& d : detect->array) {
+                if (!d.isString()) continue;
+                fs::path p;
+                if (!resolveGameRelative(d.string, p) || !fileExists(p)) {
+                    info += "跳过 " + packName + "（未检测到 " + d.string + "）; ";
+                    return 0;
+                }
+            }
+        }
+    }
+    size_t count = 0;
+    if (const Json* patches = pack.get("patches")) {
+        if (!patches->isArray()) return 0;
+        for (const auto& patch : patches->array) {
+            std::string rel = patch.str("path");
+            std::string from64 = patch.str("from_base64");
+            std::string to64 = patch.str("to_base64");
+            if (rel.empty() || from64.empty() || to64.empty()) continue;
+            std::string fromBytes, toBytes;
+            if (!decodeBase64(from64, fromBytes) || !decodeBase64(to64, toBytes)) {
+                warn += "二进制补丁 base64 无效: " + rel + "; ";
+                continue;
+            }
+            if (fromBytes.empty() || fromBytes.size() != toBytes.size()) {
+                warn += "二进制补丁长度不一致，已跳过: " + rel + "; ";
+                continue;
+            }
+            fs::path target;
+            if (!resolveGameRelative(rel, target)) { warn += "非法路径已跳过: " + rel + "; "; continue; }
+            std::string content;
+            if (!fileExists(target) || !readFile(target, content)) {
+                warn += "未找到待修改文件: " + rel + "; ";
+                continue;
+            }
+            if (content.find(toBytes) != std::string::npos) continue; // already applied
+            size_t pos = content.find(fromBytes);
+            if (pos == std::string::npos) {
+                warn += "二进制补丁未匹配（模组版本可能不同）: " + rel + "; ";
+                continue;
+            }
+            content.replace(pos, fromBytes.size(), toBytes);
+            if (!backupOnce(target)) { warn += "无法备份 " + rel + "; "; continue; }
+            if (writeFile(target, content)) count++;
+            else warn += "无法写入 " + rel + "; ";
+        }
+    }
+    return count;
+}
+
 static bool replaceFlexible(std::string& content, const std::string& from, const std::string& to, bool replaceAll) {
     if (from.empty()) return false;
     std::string f = from;
@@ -704,6 +784,8 @@ static std::string applyAll(bool fromJob) {
                     if (const Json* strings = pack.get("strings")) viseCount += applyViseLocale(*strings, warn);
                 } else if (type == "file-patch") {
                     patchCount += applyFilePatch(pack, warn, info);
+                } else if (type == "binary-patch") {
+                    patchCount += applyBinaryPatch(pack, warn, info);
                 } else if (type == "game-labels") {
                     labelCount += applyGameLabels(pack, warn);
                 } else {

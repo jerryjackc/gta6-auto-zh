@@ -74,6 +74,20 @@ for (const rel of manifest.files || []) {
       if (p.from === p.to) fail(where + 'patch.from equals patch.to for ' + p.path);
       totalRules++;
     }
+  } else if (pack.type === 'binary-patch') {
+    if (pack.detect && !Array.isArray(pack.detect)) fail(where + 'detect must be an array');
+    for (const d of pack.detect || []) if (!safeRel(d)) fail(where + 'unsafe detect path: ' + d);
+    if (!Array.isArray(pack.patches) || pack.patches.length === 0) fail(where + 'patches array is required');
+    for (const p of pack.patches || []) {
+      if (!safeRel(p.path)) fail(where + 'unsafe patch path: ' + p.path);
+      if (typeof p.from_base64 !== 'string' || !p.from_base64) { fail(where + 'from_base64 required for ' + p.path); continue; }
+      if (typeof p.to_base64 !== 'string' || !p.to_base64) { fail(where + 'to_base64 required for ' + p.path); continue; }
+      const from = Buffer.from(p.from_base64, 'base64');
+      const to = Buffer.from(p.to_base64, 'base64');
+      if (from.length === 0) fail(where + 'empty from_base64 for ' + p.path);
+      if (from.length !== to.length) fail(where + 'binary patch must preserve byte length: ' + p.path + ' (' + from.length + ' vs ' + to.length + ')');
+      totalRules++;
+    }
   } else if (pack.type === 'game-labels') {
     if (!Array.isArray(pack.labels)) { fail(where + 'labels array is required'); continue; }
     for (const l of pack.labels) {

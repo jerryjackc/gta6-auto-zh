@@ -15,13 +15,14 @@
 | **Kerosene 本体与 Kerosene Addon 页面**（如 Better Speedometer 的设置页） | 计算英文原串的 FNV-1a 64 位哈希，向 `mods\Kerosene\locales\zh-CN.ini` 注入 `text.<哈希>=中文` 词条；可选自动把 Kerosene 语言设为 `zh-CN` |
 | **VISE 菜单 / VISE 插件页面** | 把英文→中文词条合并进 `plugins\locales\zh-CN.json`（已有键不覆盖） |
 | **Luau 脚本类模组**（如 Bank Heist Mod、Redline） | 以 `file-patch` 规则写入纯翻译覆盖层（例如 `scripts\lib\autozh_bhm_zh.luau`）并对脚本做一行接入补丁；支持备份与一键还原 |
+| **二进制内嵌 UTF-16 菜单文本**（如 x3GPS） | 以 `binary-patch` 规则原地替换等长 UTF-16LE 字符串（不改变文件长度与偏移，自动备份 `x3GPS.dll.autozh.bak`） |
 | **游戏文本标签** | 运行时通过 ViceHook `textLabelSet` 替换语言包中的标签（`game-labels` 类型） |
 | **以后新装的模组** | 语言包按“模组/文件是否存在”自动检测；模组重装后下次启动或点“立即应用”即可重新套用中文 |
 
 - 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
 - 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
 - 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
-- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁。
+- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、**x3GPS 0.4.0 原生菜单全量中文二进制补丁**。
 
 ## 安装
 
@@ -124,7 +125,26 @@
 - `files` 可新增或更新覆盖层文件；`patches` 做精确字符串替换（自动兼容 CRLF），若 `to` 已存在则跳过（幂等）。
 - 覆盖层只放译文数据，不复制原模组代码；路径必须是游戏目录内的相对路径且不能含 `..`。
 
-### 4. `game-labels`（游戏文本标签）
+### 4. `binary-patch`（二进制内嵌字符串，如 x3GPS 菜单）
+
+```json
+{
+  "schema": 1,
+  "type": "binary-patch",
+  "id": "x3gps-zh",
+  "name": "x3GPS 0.4.0 简体中文（原生菜单二进制补丁）",
+  "detect": ["mods/x3GPS.dll"],
+  "patches": [
+    { "path": "mods/x3GPS.dll", "from_base64": "...", "to_base64": "..." }
+  ]
+}
+```
+
+- 只替换二进制中原有的 UTF-16LE / ASCII 字符串，`from_base64` 与 `to_base64` 解码后**必须等长**（中文译文较短时用 `\0\0` 补齐），因此不会改变文件大小和内部偏移。
+- 若文件里已存在 `to` 字节则视为已应用；找不到 `from` 时跳过并提示，不会破坏原文件。
+- 第一次修改前会备份原 DLL（如 `mods\x3GPS.dll.autozh.bak`），可一键恢复。
+
+### 5. `game-labels`（游戏文本标签）
 
 ```json
 {
@@ -147,11 +167,13 @@
 - `packs/vise-ui.json`：37 条（Redline 相关 VISE 页面词条）
 - `packs/bank-heist.json`：Bank Heist Mod 1.1.0 全量 229+ 条文本 + 一行脚本接入
 - `packs/redline.json`：Redline 1.0.9 VISE 扩展页 9 条补丁规则
+- `packs/x3gps.json`：x3GPS 0.4.0 原生菜单 55 条 UTF-16 文本（标签页、路由预设、颜色、间距、距离、脉冲、任务路线、悬浮箭头、自动转向灯、缩放、底部操作提示等）
 
 ## 限制（诚实说明）
 
 - 只能自动汉化“有文本入口”的模组：Kerosene Addon 页面、VISE 语言表、可替换的脚本/HTML/配置文本、游戏文本标签。
-- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 x3GPS 菜单、Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字、Real Garages VI 的大量内嵌文本），需要作者提供语言接口，或由社区以 `file-patch` 方式补充文本文件（Real Garages 的手机 App HTML 与 Luau 文案可逐步添加）。
+- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字、Real Garages VI 的大量内嵌文本），需要作者提供语言接口，或由社区以 `file-patch` / `binary-patch` 方式补充；x3GPS 已通过 `binary-patch` 完成菜单汉化。
+- `binary-patch` 仅适用于字符串独立的 ASCII/UTF-16LE 文本且中文长度不超过原串；若模组更新改变了字符串或布局，补丁会自动跳过而不会破坏文件。
 - 覆盖层补丁依赖模组版本；模组更新后如 `from` 文本变化会记录“补丁未匹配”并跳过，不会破坏模组。
 - 修改 Kerosene/VISE 语言文件后若当前已在运行，需重载插件或重启游戏让语言表重新读取。
 

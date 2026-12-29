@@ -13,6 +13,7 @@
    - Kerosene 本体 / Kerosene Addon 页面文本 → `kerosene-locale`，把英文原句作为键、中文作为值加入 `strings`。
    - VISE 语言表 / VISE 扩展页 → `vise-locale`，同样是英文键 → 中文值。
    - 脚本/HTML/文本可替换的模组 → `file-patch`，用 `files` 写入纯译文覆盖层，用 `patches` 做最小接入替换。
+   - 菜单文本以独立 ASCII/UTF-16LE 字符串存在于 DLL 内的模组 → `binary-patch`，`from_base64`/`to_base64` 必须解码后等长（中文更短时用 `\0\0` 补齐）。
    - 游戏文本标签 → `game-labels`。
 2. 保留格式占位符：`%s`、`%d`、`%%` 的数量和顺序要和原文一致。
 3. 运行校验与打包：
