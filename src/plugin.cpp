@@ -1178,6 +1178,10 @@ static void scriptMain() {
         logMsg("update test: " + res);
         if (res.rfind("UPDATE_OK:", 0) == 0) logMsg("update test apply: " + applyAll(false));
     }
+    // Development / CI hook: test restoring backups without clicking the menu.
+    if (_wgetenv(L"GTA6AUTOZH_RESTORE_TEST")) {
+        logMsg("restore test: " + restoreBackups());
+    }
 
     const int page = menuPageAdd(g_module, MOD_NAME);
     if (page) {
