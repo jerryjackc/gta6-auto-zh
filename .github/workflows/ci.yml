@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pack-and-build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate language pack
+        run: node tools/validate-pack.js
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
+      - name: Build plugin and vhsim
+        run: cmake --build build --config Release
+      - name: Simulator smoke test
+        run: |
+          $env:GTA6AUTOZH_GAME_DIR = "$env:RUNNER_TEMP\sandbox"
+          New-Item -ItemType Directory -Force -Path "$env:GTA6AUTOZH_GAME_DIR\mods\AutoZh" | Out-Null
+          Copy-Item -Recurse pack "$env:GTA6AUTOZH_GAME_DIR\mods\AutoZh\pack"
+          build\vhsim\vhsim.exe build\Release\GTA6AutoZh.asi --expect "log: [AutoZh] ViceHook plugin loaded" --expect "menu: page 1"

@@ -1,0 +1,11 @@
+{
+  "name": "gta6-auto-zh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GTA6 Auto-ZH: automatic Simplified Chinese language pack loader for GTA VI mods (ViceHook + Kerosene)",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "validate": "node tools/validate-pack.js",
+    "release": "node tools/build-release.js"
+  }
+}

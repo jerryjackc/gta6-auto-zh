@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "type": "file-patch",
+  "id": "redline-suite-zh",
+  "name": "Redline 套件 1.0.9 简体中文（VISE 扩展页）",
+  "detect": [
+    "scripts/Redline.luau"
+  ],
+  "patches": [
+    {
+      "path": "scripts/Redline.luau",
+      "from": "local rows={\n    \"Launch control pops\", \"Lift-off pops and anti-lag\", \"Exhaust flames\", \"Traffic pops\",\n    \"Downshift rev-match blips\", \"Engine running sound\", \"Engine starts\", \"Lift and shift accents\", \"Electric motors\",\n    \"Turbo whistle and spool\", \"Blow-off valve\", \"Supercharger whine\", \"Exhaust burble\",\n    \"Turbo flutter\", \"Shift pops\", \"Rev limiter pops\", \"Big flames\", \"EV intake sound\",\n}",
+      "to": "local rows={\n    \"弹射起步回火\", \"收油回火与反迟滞\", \"排气管火焰\", \"车流回火\",\n    \"降档补油回火\", \"引擎运转声\", \"引擎启动声\", \"收油与换挡音效\", \"电动机声\",\n    \"涡轮啸叫与起压\", \"泄压阀\", \"机械增压啸叫\", \"排气咕噜声\",\n    \"涡轮喘振\", \"换挡回火\", \"断油限转回火\", \"大火焰\", \"电动车进气声\",\n}"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "local modes={\"Auto\",\"Share\",\"Full\"}\nlocal function sharing() return compat==1 or (compat==0 and (detected or external)) end\nlocal function compatLabel()\n    return \"Exhaust compatibility - \"..modes[compat+1]..(sharing() and \" (sharing)\" or \"\")\nend",
+      "to": "local modes={\"自动\",\"共享\",\"完全\"}\nlocal function sharing() return compat==1 or (compat==0 and (detected or external)) end\nlocal function compatLabel()\n    return \"排气兼容 - \"..modes[compat+1]..(sharing() and \"（共享中）\" or \"\")\nend"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "if found then notice(sharing() and \"Backfire.asi detected. Redline exhaust effects held.\" or \"Backfire.asi detected. Full mode allows overlapping exhaust.\") end",
+      "to": "if found then notice(sharing() and \"检测到 Backfire.asi。Redline 排气效果已暂停。\" or \"检测到 Backfire.asi。“完全”模式允许排气效果叠加。\") end"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "notice(\"Check \"..table.concat(missing,\", \")..\". Install the latest full Redline download.\")",
+      "to": "notice(\"请检查缺失内容：\"..table.concat(missing,\", \")..\"。请安装最新完整版 Redline。\")"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "notice(sharing() and \"KZIOX detected. Redline exhaust and turbo effects held.\" or \"KZIOX detected. Full mode allows overlapping effects.\")",
+      "to": "notice(sharing() and \"检测到 KZIOX。Redline 排气与涡轮效果已暂停。\" or \"检测到 KZIOX。“完全”模式允许效果叠加。\")"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "local titles={\"Exhaust heat glow\",\"Hot exhaust smoke\",\"Engine and starts\",\"Player pops\",\"Turbo spool\",\"Supercharger\",\"Blow-off and flutter\",\"Downshift blips\"}",
+      "to": "local titles={\"排气热浪辉光\",\"高温排气烟雾\",\"引擎与启动\",\"玩家车辆回火\",\"涡轮起压\",\"机械增压\",\"泄压与喘振\",\"降档补油回火\"}"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "local function levelLabel() return \"Redline volume - \"..(10*tonumber(level,16))..\"%\" end",
+      "to": "local function levelLabel() return \"Redline 音量 - \"..(10*tonumber(level,16))..\"%\" end"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    return titles[i]..\" volume - \"..tostring(tonumber(mix:sub(i,i),16)*10)..\"%\"",
+      "to": "    return titles[i]..\" 音量 - \"..tostring(tonumber(mix:sub(i,i),16)*10)..\"%\""
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline Suite\",\"Engine, exhaust, rev matching and boost\")\n    p:add_toggle(\"master\",\"Enable Redline\",\"Keep individual choices when off.\",master,function(v) change(0,v) end)\n    for _,i in order do\n        p:add_toggle(\"option\"..i,rows[i],i==18 and \"Optional air sound under load. Requires Electric motors.\" or \"\",enabled(i),function(v) change(i,v) end)\n    end\n    p:add_action(\"level\",levelLabel(),\"Redline audio only. Lower by 10%, then wrap to 100%. Use VISE Plugins for left and right.\",function()\n        setLevel(string.format(\"%X\",(tonumber(level,16)+10)%11))\n    end)\n    for i=1,8 do\n        local id=\"mix\"..i\n        if i<=2 then\n            p:add_toggle(id,titles[i],\"Requires Exhaust flames. Pops stay independent.\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)\n        else\n            p:add_action(id,mixLabel(i),\"Select to lower by 10%. Wraps to 100% after mute. Use VISE Plugins for sliders.\",function()\n                setMix(i,string.format(\"%X\",(tonumber(mix:sub(i,i),16)+10)%11))\n            end)\n        end\n    end\n    p:add_action(\"compat\",compatLabel(),\"Auto detects KZIOX and Backfire.asi. Share holds exhaust and turbo. Full uses your saved choices.\",function()\n        setMode((compat+1)%3)\n    end)\n    p:add_action(\"reset\",\"Restore defaults\",\"Reset settings. Downshift blips and EV intake default to off.\",function()",
+      "to": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline 套件\",\"引擎、排气、降档补油与增压\")\n    p:add_toggle(\"master\",\"启用 Redline\",\"关闭时保留各项单独选择。\",master,function(v) change(0,v) end)\n    for _,i in order do\n        p:add_toggle(\"option\"..i,rows[i],i==18 and \"可选：高负载时的进气声。需要开启“电动机声”。\" or \"\",enabled(i),function(v) change(i,v) end)\n    end\n    p:add_action(\"level\",levelLabel(),\"仅 Redline 音频。每次降低 10%，到 100% 后循环。左右调整请用 VISE 插件页。\",function()\n        setLevel(string.format(\"%X\",(tonumber(level,16)+10)%11))\n    end)\n    for i=1,8 do\n        local id=\"mix\"..i\n        if i<=2 then\n            p:add_toggle(id,titles[i],\"需要开启“排气管火焰”。“回火”保持独立。\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)\n        else\n            p:add_action(id,mixLabel(i),\"选择后降低 10%。静音后循环回 100%。滑块请用 VISE 插件页。\",function()\n                setMix(i,string.format(\"%X\",(tonumber(mix:sub(i,i),16)+10)%11))\n            end)\n        end\n    end\n    p:add_action(\"compat\",compatLabel(),\"自动检测 KZIOX 和 Backfire.asi。“共享”会暂停排气与涡轮效果。“完全”使用你保存的选择。\",function()\n        setMode((compat+1)%3)\n    end)\n    p:add_action(\"reset\",\"恢复默认\",\"重置设置。“降档补油回火”和“电动车进气声”默认关闭。\",function()"
+    }
+  ]
+}

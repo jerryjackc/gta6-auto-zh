@@ -1,0 +1,180 @@
+# GTA6 Auto-ZH（GTA6 模组自动汉化）
+
+为 GTA VI 打造的“模组自动简体中文”项目：**一个常驻模组 + 一个社区语言包仓库**，灵感来自我的世界社区的
+[CFPAOrg/Minecraft-Mod-Language-Package](https://github.com/CFPAOrg/Minecraft-Mod-Language-Package)（社区维护的语言包）
+与 [CFPAOrg/I18nUpdateMod3](https://github.com/CFPAOrg/I18nUpdateMod3)（游戏内自动加载与更新语言包）。
+
+> 本项目只包含原创代码与翻译数据，不包含任何游戏文件、模组二进制或原模组代码。非 Rockstar / Take-Two 官方项目。
+
+## 它能做什么
+
+安装一次后，`GTA6AutoZh.asi` 会在每次游戏启动时自动扫描当前已安装的模组，并把社区语言包应用到能安全汉化的位置：
+
+| 目标 | 方式 |
+|---|---|
+| **Kerosene 本体与 Kerosene Addon 页面**（如 Better Speedometer 的设置页） | 计算英文原串的 FNV-1a 64 位哈希，向 `mods\Kerosene\locales\zh-CN.ini` 注入 `text.<哈希>=中文` 词条；可选自动把 Kerosene 语言设为 `zh-CN` |
+| **VISE 菜单 / VISE 插件页面** | 把英文→中文词条合并进 `plugins\locales\zh-CN.json`（已有键不覆盖） |
+| **Luau 脚本类模组**（如 Bank Heist Mod、Redline） | 以 `file-patch` 规则写入纯翻译覆盖层（例如 `scripts\lib\autozh_bhm_zh.luau`）并对脚本做一行接入补丁；支持备份与一键还原 |
+| **游戏文本标签** | 运行时通过 ViceHook `textLabelSet` 替换语言包中的标签（`game-labels` 类型） |
+| **以后新装的模组** | 语言包按“模组/文件是否存在”自动检测；模组重装后下次启动或点“立即应用”即可重新套用中文 |
+
+- 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
+- 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
+- 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
+- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁。
+
+## 安装
+
+1. 关闭游戏。
+2. 从本仓库 Releases 下载 `GTA6AutoZh-v*-pack-*.zip`。
+3. 解压到 GTA VI 运行器根目录（即 `mods` 文件夹所在目录，例如
+   `D:\XDGameBox\Download\Vodka Continued\`），确保得到：
+   - `mods\GTA6AutoZh.asi`
+   - `mods\AutoZh\pack\manifest.json`
+   - `mods\AutoZh\README.txt`
+4. 启动游戏。首次安装后建议进一次游戏再重启（或按 ViceHook 重载键）让 Kerosene 重新读取 `zh-CN.ini`。
+
+### 依赖
+
+- GTA VI 1.0.2.1 + VODKA 等兼容层
+- **ViceHook 0.27 或更新**（本模组为 ViceHook `.asi` 插件）
+- 推荐 **Kerosene 0.14+**（提供设置页面；没有 Kerosene 时使用 ViceHook 菜单页）
+- VISE（如果要让 VISE 语言包词条生效）
+
+## 游戏内菜单
+
+`Kerosene 菜单 (F4) > Addons > 自动汉化 Auto-ZH`：
+
+- **状态**：最近一次应用/更新结果
+- **语言包版本**：当前 `mods\AutoZh\pack\manifest.json` 的版本
+- **启用自动汉化**（默认开）：关闭后不读写任何文件、不替换文本标签
+- **启动时自动应用**（默认开）：每次启动自动套用语言包
+- **强制 Kerosene 中文**（默认开）：把 `mods\Kerosene\settings.ini` 的 `language` 设为 `zh-CN`
+- **立即应用语言包**：手动重新扫描并应用（适合新装/更新模组后）
+- **检查并更新语言包**：从 GitHub 下载最新社区语言包并应用
+- **恢复模组原文件备份**：还原所有被本模组改过的文件，并删除新增的覆盖层文件
+- **打开数据文件夹**：打开 `mods\AutoZh`
+
+配置文件：`mods\AutoZh\config.ini`；备份：`mods\AutoZh\backups.txt`。
+
+## 语言包结构与贡献
+
+语言包是纯 JSON（UTF-8），放在 `pack/` 下，`pack/manifest.json` 列出所有包文件。仓库 CI 会用
+`node tools/validate-pack.js` 校验格式、占位符（`%s/%d/%%`）和路径安全。
+
+```jsonc
+// pack/manifest.json
+{
+  "schema": 1,
+  "name": "GTA6 模组自动汉化语言包",
+  "version": "2026.12.29.1",
+  "files": ["packs/kerosene-addons.json", "packs/vise-ui.json", "packs/bank-heist.json", "packs/redline.json"]
+}
+```
+
+### 1. `kerosene-locale`（Kerosene 本体 / 任何 Kerosene Addon）
+
+```json
+{
+  "schema": 1,
+  "type": "kerosene-locale",
+  "id": "kerosene-core-and-addons",
+  "name": "Kerosene 核心与扩展界面",
+  "strings": {
+    "Body Presets": "体型预设",
+    "Wheel Speed": "车轮速度"
+  }
+}
+```
+
+不需要手写哈希：模组运行时自动对英文原文计算 FNV-1a 64 位哈希并写入 `zh-CN.ini`。
+因此只要某个新模组使用 Kerosene Addon API，把它的英文界面文本加进这里就能自动汉化，而不用改它的 `.asi`。
+
+### 2. `vise-locale`（VISE 菜单 / VISE 插件）
+
+```json
+{ "schema": 1, "type": "vise-locale", "id": "vise-mod-ui", "name": "VISE 模组页面通用词条", "strings": { "Redline Suite": "Redline 套件" } }
+```
+
+运行时合并到 `plugins\locales\zh-CN.json`（已存在的键跳过）。
+
+### 3. `file-patch`（Luau 脚本 / HTML / 配置等文本文件）
+
+```json
+{
+  "schema": 1,
+  "type": "file-patch",
+  "id": "bank-heist-mod-zh",
+  "name": "Bank Heist Mod 1.1.0 简体中文",
+  "detect": ["scripts/bhm.luau"],
+  "files": [
+    { "path": "scripts/lib/autozh_bhm_zh.luau", "content": "-- 纯翻译覆盖层，不含原模组代码\n..." }
+  ],
+  "patches": [
+    {
+      "path": "scripts/bhm.luau",
+      "from": "require(\"bhm_words\")({ TR = TR })",
+      "to": "require(\"bhm_words\")({ TR = TR })\nrequire(\"autozh_bhm_zh\")({ TR = TR })"
+    }
+  ]
+}
+```
+
+- `detect` 中任意文件不存在就跳过（视为未安装该模组）。
+- `files` 可新增或更新覆盖层文件；`patches` 做精确字符串替换（自动兼容 CRLF），若 `to` 已存在则跳过（幂等）。
+- 覆盖层只放译文数据，不复制原模组代码；路径必须是游戏目录内的相对路径且不能含 `..`。
+
+### 4. `game-labels`（游戏文本标签）
+
+```json
+{
+  "schema": 1,
+  "type": "game-labels",
+  "id": "some-mod-labels",
+  "name": "示例标签",
+  "labels": [
+    { "label": "APP_TITLE_KEY", "text": "中文标题" },
+    { "hash": "0x2AA4BEB8", "text": "中文标题" }
+  ]
+}
+```
+
+运行时通过 `textLabelSet(hash, text)` 替换；最多 256 个（ViceHook 上限）。
+
+## 当前语言包覆盖
+
+- `packs/kerosene-addons.json`：250 条（Kerosene 0.15.x 缺失界面文本 125 条 + Better Speedometer 界面 125 条）
+- `packs/vise-ui.json`：37 条（Redline 相关 VISE 页面词条）
+- `packs/bank-heist.json`：Bank Heist Mod 1.1.0 全量 229+ 条文本 + 一行脚本接入
+- `packs/redline.json`：Redline 1.0.9 VISE 扩展页 9 条补丁规则
+
+## 限制（诚实说明）
+
+- 只能自动汉化“有文本入口”的模组：Kerosene Addon 页面、VISE 语言表、可替换的脚本/HTML/配置文本、游戏文本标签。
+- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 x3GPS 菜单、Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字、Real Garages VI 的大量内嵌文本），需要作者提供语言接口，或由社区以 `file-patch` 方式补充文本文件（Real Garages 的手机 App HTML 与 Luau 文案可逐步添加）。
+- 覆盖层补丁依赖模组版本；模组更新后如 `from` 文本变化会记录“补丁未匹配”并跳过，不会破坏模组。
+- 修改 Kerosene/VISE 语言文件后若当前已在运行，需重载插件或重启游戏让语言表重新读取。
+
+## 从源码构建
+
+需要 Windows + Visual Studio 2022（含 C++ 桌面生成工具）与 CMake 3.21+：
+
+```bat
+build.cmd
+```
+
+产物：`build\Release\GTA6AutoZh.asi`，同时构建 ViceHook 插件模拟器 `build\vhsim\vhsim.exe` 并跑冒烟测试。
+打包发布：
+
+```bat
+node tools\validate-pack.js
+node tools\build-release.js
+```
+
+## 致谢与许可
+
+- 本仓库原创部分：**GPL-3.0-or-later**（见 `LICENSE`）。
+- 开发模板与 SDK 参考：[vilaherba-design/gta6-mod-team](https://github.com/vilaherba-design/gta6-mod-team)（ModDev kit）。
+- 第三方组件许可见 [THIRD_PARTY.md](THIRD_PARTY.md)：ViceHook SDK（MIT）、Kerosene Addon 接口头文件（MIT）。
+- 灵感来源：CFPA Org 的 Minecraft 模组语言包与 I18nUpdateMod3。
+- 许多现有模组的中文翻译数据来自本机社区/作者公开文本，欢迎提交 PR 扩充 `pack/`。
