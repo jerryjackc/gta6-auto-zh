@@ -27,7 +27,7 @@
 
 #define MOD_ID "gta6.autozh"
 #define MOD_NAME "自动汉化 Auto-ZH"
-#define MOD_VERSION "1.0.4"
+#define MOD_VERSION "1.0.5"
 
 namespace fs = std::filesystem;
 using autozh::Json;
@@ -869,36 +869,57 @@ static void clearGameLabels() {
     g_labels.clear();
 }
 
-// DuoMP 的 F6 菜单由 SHVI 的 ImGui 覆盖层绘制；SHVI 会优先加载游戏目录 Fonts\ 下的
-// segoeui.ttf / segoeuib.ttf / bahnschrift.ttf，找不到才回退到 C:\Windows\Fonts。
-// 这三个西文字体没有中文字形，所以检测到 DuoMP 时把系统中文字体复制成这三个名字。
+// DuoMP 的 F6 菜单由 SHVI 的 ImGui 覆盖层绘制；SHVI 优先加载 <游戏 exe 所在目录>\Fonts\
+// 下的 segoeui.ttf / segoeuib.ttf / bahnschrift.ttf，找不到才回退到 C:\Windows\Fonts。
+// 这三个西文字体没有中文字形，所以检测到 DuoMP 时把系统中文字体（优先单文件 TTF）复制成这三个名字。
+static bool isTtcFile(const fs::path& p) {
+    std::ifstream f(p, std::ios::binary);
+    if (!f) return false;
+    char head[4] = {};
+    f.read(head, 4);
+    return f.gcount() == 4 && std::memcmp(head, "ttcf", 4) == 0;
+}
+
 static bool ensureDuompOverlayFonts(std::string& info) {
     initPaths();
     if (!fileExists(gamePath(L"mods/duomp/shvi/shvi_core.dll"))) return false;
-    fs::path fontsDir = gamePath(L"Fonts");
+    // SHVI 的“游戏目录”是宿主 game_scarlett_master.exe 所在目录，不一定是运行器目录。
+    std::vector<fs::path> destDirs;
+    {
+        wchar_t exePath[MAX_PATH * 4] = {};
+        DWORD n = GetModuleFileNameW(nullptr, exePath, (DWORD)(sizeof(exePath) / sizeof(exePath[0])));
+        if (n > 0 && n < sizeof(exePath) / sizeof(exePath[0])) {
+            fs::path exeDir = fs::path(exePath).parent_path();
+            if (!exeDir.empty()) destDirs.push_back(exeDir / L"Fonts");
+        }
+        fs::path runnerFonts = gamePath(L"Fonts");
+        if (destDirs.empty() || _wcsicmp(destDirs[0].c_str(), runnerFonts.c_str()) != 0) destDirs.push_back(runnerFonts);
+    }
     wchar_t winDir[MAX_PATH] = {};
     if (GetWindowsDirectoryW(winDir, MAX_PATH) == 0) return false;
     fs::path sysFonts = fs::path(winDir) / L"Fonts";
-    struct FontChoice { const wchar_t* dest; const wchar_t* candidates[5]; };
+    struct FontChoice { const wchar_t* dest; const wchar_t* candidates[6]; };
     const FontChoice choices[] = {
-        {L"segoeui.ttf", {L"msyh.ttc", L"simhei.ttf", L"msyhbd.ttc", L"simsun.ttc", nullptr}},
-        {L"segoeuib.ttf", {L"msyhbd.ttc", L"msyh.ttc", L"simhei.ttf", L"Dengb.ttf", nullptr}},
-        {L"bahnschrift.ttf", {L"msyhbd.ttc", L"msyh.ttc", L"simhei.ttf", L"Dengb.ttf", nullptr}},
+        {L"segoeui.ttf", {L"Deng.ttf", L"simhei.ttf", L"msyh.ttc", L"simsun.ttc", L"Dengb.ttf", nullptr}},
+        {L"segoeuib.ttf", {L"Dengb.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"Deng.ttf", nullptr}},
+        {L"bahnschrift.ttf", {L"Dengb.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"Deng.ttf", nullptr}},
     };
     bool copied = false;
-    for (const auto& c : choices) {
-        fs::path dest = fontsDir / c.dest;
-        if (fileExists(dest)) continue;
-        for (const wchar_t* const* cand = c.candidates; *cand; cand++) {
-            fs::path src = sysFonts / *cand;
-            if (!fileExists(src)) continue;
-            std::error_code ec;
-            ensureDir(fontsDir);
-            fs::copy_file(src, dest, fs::copy_options::skip_existing, ec);
-            if (!ec) { copied = true; break; }
+    for (const auto& dir : destDirs) {
+        for (const auto& c : choices) {
+            fs::path dest = dir / c.dest;
+            if (fileExists(dest) && !isTtcFile(dest)) continue;
+            for (const wchar_t* const* cand = c.candidates; *cand; cand++) {
+                fs::path src = sysFonts / *cand;
+                if (!fileExists(src)) continue;
+                std::error_code ec;
+                ensureDir(dir);
+                fs::copy_file(src, dest, fs::copy_options::overwrite_existing, ec);
+                if (!ec) { copied = true; break; }
+            }
         }
     }
-    if (copied) info += "已为 DuoMP 菜单准备中文字体（Fonts 目录，重启游戏后生效）; ";
+    if (copied) info += "已为 DuoMP 菜单准备中文字体（游戏目录 Fonts，重启游戏后生效）; ";
     return copied;
 }
 

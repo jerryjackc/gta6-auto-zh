@@ -35,7 +35,7 @@
    - `mods\AutoZh\pack\manifest.json`
    - `mods\AutoZh\README.txt`
 4. 启动游戏。首次安装后建议进一次游戏再重启（或按 ViceHook 重载键）让 Kerosene 重新读取 `zh-CN.ini`。
-   如果装了 DuoMP：Auto-ZH 会自动在游戏根目录 `Fonts\` 准备中文字体（`segoeui.ttf` / `segoeuib.ttf` / `bahnschrift.ttf`，取自系统微软雅黑），这些字体在 DuoMP 的 SHVI 覆盖层启动时加载，因此首次自动准备后请再重启一次游戏，F6 菜单中文才会正常显示。
+   如果装了 DuoMP：Auto-ZH 会自动在 `<game_scarlett_master.exe 所在目录>\Fonts\`（以及运行器根目录 `Fonts\`）准备中文字体（`segoeui.ttf` / `segoeuib.ttf` / `bahnschrift.ttf`，取自系统等线 DengXian，单文件 TTF）。SHVI 覆盖层只从游戏 exe 目录的 `Fonts\` 或 `C:\Windows\Fonts\` 加载字体，且只认单文件 TTF（不要用 `.ttc` 字体集合），这些字体在启动时加载，因此首次自动准备后请再重启一次游戏，F6 菜单中文才会正常显示。
 
 ### 依赖
 
