@@ -512,8 +512,10 @@ static bool decodeBase64(const std::string& in, std::string& out) {
     return true;
 }
 
-// Patch a binary file in place. from_base64/to_base64 must decode to the same byte length
+// Patch binary files in place. from_base64/to_base64 must decode to the same byte length
 // so internal offsets and string references inside the binary stay valid.
+// Rules may carry an explicit byte `offset` (verified against from_bytes) so huge DLLs with
+// thousands of strings only need one read and one write; otherwise `from_bytes` is searched.
 static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string& info) {
     std::string packName = pack.str("name", pack.str("id", "binary-patch"));
     if (const Json* detect = pack.get("detect")) {
@@ -528,40 +530,97 @@ static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string&
             }
         }
     }
+    const Json* patches = pack.get("patches");
+    if (!patches || !patches->isArray()) return 0;
+
+    struct Rule {
+        bool hasOffset = false;
+        uint64_t offset = 0;
+        std::string from;
+        std::string to;
+    };
+    std::map<std::string, std::vector<Rule>> byPath;
+    for (const auto& patch : patches->array) {
+        std::string rel = patch.str("path");
+        std::string from64 = patch.str("from_base64");
+        std::string to64 = patch.str("to_base64");
+        if (rel.empty() || from64.empty() || to64.empty()) continue;
+        Rule rule;
+        if (!decodeBase64(from64, rule.from) || !decodeBase64(to64, rule.to)) {
+            warn += "二进制补丁 base64 无效: " + rel + "; ";
+            continue;
+        }
+        if (rule.from.empty() || rule.from.size() != rule.to.size()) {
+            warn += "二进制补丁长度不一致，已跳过: " + rel + "; ";
+            continue;
+        }
+        if (const Json* off = patch.get("offset")) {
+            if (off->isNumber() && off->number >= 0) {
+                rule.hasOffset = true;
+                rule.offset = (uint64_t)off->number;
+            }
+        }
+        byPath[rel].push_back(std::move(rule));
+    }
+
     size_t count = 0;
-    if (const Json* patches = pack.get("patches")) {
-        if (!patches->isArray()) return 0;
-        for (const auto& patch : patches->array) {
-            std::string rel = patch.str("path");
-            std::string from64 = patch.str("from_base64");
-            std::string to64 = patch.str("to_base64");
-            if (rel.empty() || from64.empty() || to64.empty()) continue;
-            std::string fromBytes, toBytes;
-            if (!decodeBase64(from64, fromBytes) || !decodeBase64(to64, toBytes)) {
-                warn += "二进制补丁 base64 无效: " + rel + "; ";
-                continue;
+    int warnBudget = 4;
+    auto addWarn = [&](const std::string& msg) {
+        if (warnBudget > 0) {
+            warn += msg;
+            warnBudget--;
+        } else if (warnBudget == 0) {
+            warn += "（更多二进制补丁提示已省略）; ";
+            warnBudget--;
+        }
+    };
+
+    for (auto& kv : byPath) {
+        const std::string& rel = kv.first;
+        fs::path target;
+        if (!resolveGameRelative(rel, target)) { addWarn("非法路径已跳过: " + rel + "; "); continue; }
+        std::string content;
+        if (!fileExists(target) || !readFile(target, content)) {
+            addWarn("未找到待修改文件: " + rel + "; ");
+            continue;
+        }
+        bool changed = false;
+        size_t fileCount = 0;
+        for (const Rule& rule : kv.second) {
+            if (rule.hasOffset) {
+                if (rule.offset + rule.from.size() > content.size()) {
+                    addWarn("二进制补丁偏移越界: " + rel + "; ");
+                    continue;
+                }
+                char* at = content.data() + rule.offset;
+                if (std::memcmp(at, rule.from.data(), rule.from.size()) == 0) {
+                    std::memcpy(at, rule.to.data(), rule.to.size());
+                    changed = true;
+                    fileCount++;
+                } else if (std::memcmp(at, rule.to.data(), rule.to.size()) == 0) {
+                    // already applied
+                } else {
+                    addWarn("二进制补丁与当前文件版本不匹配（跳过）: " + rel + "; ");
+                }
+            } else {
+                if (content.find(rule.to) != std::string::npos && content.find(rule.from) == std::string::npos) continue;
+                size_t pos = content.find(rule.from);
+                if (pos == std::string::npos) {
+                    addWarn("二进制补丁未匹配（模组版本可能不同）: " + rel + "; ");
+                    continue;
+                }
+                while (pos != std::string::npos) {
+                    content.replace(pos, rule.from.size(), rule.to);
+                    fileCount++;
+                    changed = true;
+                    pos = content.find(rule.from, pos + rule.to.size());
+                }
             }
-            if (fromBytes.empty() || fromBytes.size() != toBytes.size()) {
-                warn += "二进制补丁长度不一致，已跳过: " + rel + "; ";
-                continue;
-            }
-            fs::path target;
-            if (!resolveGameRelative(rel, target)) { warn += "非法路径已跳过: " + rel + "; "; continue; }
-            std::string content;
-            if (!fileExists(target) || !readFile(target, content)) {
-                warn += "未找到待修改文件: " + rel + "; ";
-                continue;
-            }
-            if (content.find(toBytes) != std::string::npos) continue; // already applied
-            size_t pos = content.find(fromBytes);
-            if (pos == std::string::npos) {
-                warn += "二进制补丁未匹配（模组版本可能不同）: " + rel + "; ";
-                continue;
-            }
-            content.replace(pos, fromBytes.size(), toBytes);
-            if (!backupOnce(target)) { warn += "无法备份 " + rel + "; "; continue; }
-            if (writeFile(target, content)) count++;
-            else warn += "无法写入 " + rel + "; ";
+        }
+        if (changed) {
+            if (!backupOnce(target)) { addWarn("无法备份 " + rel + "; "); continue; }
+            if (writeFile(target, content)) count += fileCount;
+            else addWarn("无法写入 " + rel + "; ");
         }
     }
     return count;

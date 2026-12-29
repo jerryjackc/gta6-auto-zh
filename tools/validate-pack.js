@@ -82,6 +82,7 @@ for (const rel of manifest.files || []) {
       if (!safeRel(p.path)) fail(where + 'unsafe patch path: ' + p.path);
       if (typeof p.from_base64 !== 'string' || !p.from_base64) { fail(where + 'from_base64 required for ' + p.path); continue; }
       if (typeof p.to_base64 !== 'string' || !p.to_base64) { fail(where + 'to_base64 required for ' + p.path); continue; }
+      if (p.offset !== undefined && (!Number.isInteger(p.offset) || p.offset < 0)) fail(where + 'offset must be a non-negative integer for ' + p.path);
       const from = Buffer.from(p.from_base64, 'base64');
       const to = Buffer.from(p.to_base64, 'base64');
       if (from.length === 0) fail(where + 'empty from_base64 for ' + p.path);

@@ -15,14 +15,14 @@
 | **Kerosene 本体与 Kerosene Addon 页面**（如 Better Speedometer 的设置页） | 计算英文原串的 FNV-1a 64 位哈希，向 `mods\Kerosene\locales\zh-CN.ini` 注入 `text.<哈希>=中文` 词条；可选自动把 Kerosene 语言设为 `zh-CN` |
 | **VISE 菜单 / VISE 插件页面** | 把英文→中文词条合并进 `plugins\locales\zh-CN.json`（已有键不覆盖） |
 | **Luau 脚本类模组**（如 Bank Heist Mod、Redline） | 以 `file-patch` 规则写入纯翻译覆盖层（例如 `scripts\lib\autozh_bhm_zh.luau`）并对脚本做一行接入补丁；支持备份与一键还原 |
-| **二进制内嵌 UTF-16 菜单文本**（如 x3GPS） | 以 `binary-patch` 规则原地替换等长 UTF-16LE 字符串（不改变文件长度与偏移，自动备份 `x3GPS.dll.autozh.bak`） |
+| **二进制内嵌文本 / 字体名**（如 x3GPS、Florinida FR、VIronMan） | 以 `binary-patch` 规则原地替换等长 ASCII/UTF-16LE 字符串（支持 `offset` 偏移直写，不改变文件长度与偏移；自动备份 `*.autozh.bak`） |
 | **游戏文本标签** | 运行时通过 ViceHook `textLabelSet` 替换语言包中的标签（`game-labels` 类型） |
 | **以后新装的模组** | 语言包按“模组/文件是否存在”自动检测；模组重装后下次启动或点“立即应用”即可重新套用中文 |
 
 - 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
 - 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
 - 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
-- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、**x3GPS 0.4.0 原生菜单全量中文二进制补丁**。
+- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、x3GPS 0.4.0 原生菜单全量中文、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**。
 
 ## 安装
 
@@ -141,8 +141,10 @@
 ```
 
 - 只替换二进制中原有的 UTF-16LE / ASCII 字符串，`from_base64` 与 `to_base64` 解码后**必须等长**（中文译文较短时用 `\0\0` 补齐），因此不会改变文件大小和内部偏移。
+- 可选 `"offset": 字节偏移`：先校验该偏移处的原始字节，再原地写入（适合 Florinida FR 这类 99MB、两千多条字符串的 DLL，读取/写入各一次完成）；偏移不匹配则视为模组版本不同并跳过。
+- 不带 `offset` 的规则会搜索 `from` 字节并替换（如 x3GPS 的 55 条文本）。
 - 若文件里已存在 `to` 字节则视为已应用；找不到 `from` 时跳过并提示，不会破坏原文件。
-- 第一次修改前会备份原 DLL（如 `mods\x3GPS.dll.autozh.bak`），可一键恢复。
+- 第一次修改前会备份原文件（如 `mods\x3GPS.dll.autozh.bak`、`mods\Florinida FR.dll.autozh.bak`、`plugins\VIronMan.asi.autozh.bak`），可一键恢复。
 
 ### 5. `game-labels`（游戏文本标签）
 
@@ -168,12 +170,15 @@
 - `packs/bank-heist.json`：Bank Heist Mod 1.1.0 全量 229+ 条文本 + 一行脚本接入
 - `packs/redline.json`：Redline 1.0.9 VISE 扩展页 9 条补丁规则
 - `packs/x3gps.json`：x3GPS 0.4.0 原生菜单 55 条 UTF-16 文本（标签页、路由预设、颜色、间距、距离、脉冲、任务路线、悬浮箭头、自动转向灯、缩放、底部操作提示等）
+- `packs/florinida-fr.json`：Florinida FR 1.0.0 共 2374 条界面文本（UTF-16LE 原位替换，2382 条偏移规则，含完整长句优先去重）+ `FlorinidaHud.renderer` 3 处 ImGui 字体替换为微软雅黑（`msyh.ttc` / `msyhbd.ttc`）；译文数据来自本仓库的 GPL-3.0-or-later 译文对照表（原作者 ItsMK1，GPL-3.0）
+- `packs/ironman.json`：VIronMan 0.3.0 共 109 条 HUD/武器轮盘/扫描器文本 + 6 对 `CLICK`/`RIGHT CLICK` 提示键 + 6 个内嵌字体名改为微软雅黑/等线（127 条偏移规则）；仅包含译文差异，作用于用户自己的官方 0.3.0 文件，原作版权归 ApolloVulpez（All rights reserved），仅供个人本地使用，与本项目无关联或背书
 
 ## 限制（诚实说明）
 
 - 只能自动汉化“有文本入口”的模组：Kerosene Addon 页面、VISE 语言表、可替换的脚本/HTML/配置文本、游戏文本标签。
-- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字、Real Garages VI 的大量内嵌文本），需要作者提供语言接口，或由社区以 `file-patch` / `binary-patch` 方式补充；x3GPS 已通过 `binary-patch` 完成菜单汉化。
-- `binary-patch` 仅适用于字符串独立的 ASCII/UTF-16LE 文本且中文长度不超过原串；若模组更新改变了字符串或布局，补丁会自动跳过而不会破坏文件。
+- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字、Real Garages VI 的大量内嵌文本），需要作者提供语言接口，或由社区以 `file-patch` / `binary-patch` 方式补充；x3GPS、Florinida FR、VIronMan 已通过 `binary-patch` 完成汉化。
+- `binary-patch` 仅适用于字符串独立的 ASCII/UTF-16LE 文本且中文长度不超过原串；若模组更新改变了字符串或布局，补丁会自动跳过而不会破坏文件。Florinida FR 的译文对照表仍缺 1 条（`Hamlet City`，疑为拼接/地名）以及 236 处属于长句后缀的重复文本（由完整长句条目覆盖）；HUD 中文排版若在特定分辨率下偏宽，属于 FlorinidaHud.renderer 固定布局限制。
+- 版权：`packs/florinida-fr.json` 的译文数据沿用 GPL-3.0-or-later（Florinida FR © ItsMK1，GPL-3.0）；`packs/ironman.json` 仅含译文差异，VIronMan © ApolloVulpez（All rights reserved），仅供用户在本机对自己合法下载的官方 0.3.0 文件做个人使用，请勿分发修改后的 ASI；本项目与两位作者均无关联或背书。
 - 覆盖层补丁依赖模组版本；模组更新后如 `from` 文本变化会记录“补丁未匹配”并跳过，不会破坏模组。
 - 修改 Kerosene/VISE 语言文件后若当前已在运行，需重载插件或重启游戏让语言表重新读取。
 
