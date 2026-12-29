@@ -11,6 +11,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <initializer_list>
 #include <map>
 #include <mutex>
 #include <string>
@@ -27,7 +28,7 @@
 
 #define MOD_ID "gta6.autozh"
 #define MOD_NAME "自动汉化 Auto-ZH"
-#define MOD_VERSION "1.0.5"
+#define MOD_VERSION "1.0.6"
 
 namespace fs = std::filesystem;
 using autozh::Json;
@@ -869,58 +870,71 @@ static void clearGameLabels() {
     g_labels.clear();
 }
 
-// DuoMP 的 F6 菜单由 SHVI 的 ImGui 覆盖层绘制；SHVI 优先加载 <游戏 exe 所在目录>\Fonts\
-// 下的 segoeui.ttf / segoeuib.ttf / bahnschrift.ttf，找不到才回退到 C:\Windows\Fonts。
-// 这三个西文字体没有中文字形，所以检测到 DuoMP 时把系统中文字体（优先单文件 TTF）复制成这三个名字。
-static bool isTtcFile(const fs::path& p) {
-    std::ifstream f(p, std::ios::binary);
-    if (!f) return false;
-    char head[4] = {};
-    f.read(head, 4);
-    return f.gcount() == 4 && std::memcmp(head, "ttcf", 4) == 0;
-}
-
-static bool ensureDuompOverlayFonts(std::string& info) {
+// DuoMP 的 F6 菜单由 SHVI（mods\duomp\shvi\shvi_core.dll）的 ImGui 覆盖层绘制。
+// 反汇编确认该 SHVI 版本只会从 %WINDIR%\Fonts\ 加载这三个写死的字体文件名：
+//   segoeui.ttf（常规）、segoeuib.ttf（粗体）、bahnschrift.ttf（显示）——它们都是西文字体，没有中文字形，
+// 所以中文全变成缺字方框（□）。这里把 shvi_core.dll 里这三个文件名字符串等长改成系统自带的
+// 中文字体文件名（等线 Deng.ttf / Dengb.ttf，其次黑体 simhei.ttf、微软雅黑 msyh.ttc），
+// SHVI 就会从 %WINDIR%\Fonts\ 加载中文字体。SHVI 在游戏标题映射后才加载（ViceHook 插件加载之后），
+// 所以本函数在插件 DllMain 里由后台线程尽早执行，同一局启动就能生效。
+static bool patchShviFontNames(std::string& info) {
     initPaths();
-    if (!fileExists(gamePath(L"mods/duomp/shvi/shvi_core.dll"))) return false;
-    // SHVI 的“游戏目录”是宿主 game_scarlett_master.exe 所在目录，不一定是运行器目录。
-    std::vector<fs::path> destDirs;
-    {
-        wchar_t exePath[MAX_PATH * 4] = {};
-        DWORD n = GetModuleFileNameW(nullptr, exePath, (DWORD)(sizeof(exePath) / sizeof(exePath[0])));
-        if (n > 0 && n < sizeof(exePath) / sizeof(exePath[0])) {
-            fs::path exeDir = fs::path(exePath).parent_path();
-            if (!exeDir.empty()) destDirs.push_back(exeDir / L"Fonts");
-        }
-        fs::path runnerFonts = gamePath(L"Fonts");
-        if (destDirs.empty() || _wcsicmp(destDirs[0].c_str(), runnerFonts.c_str()) != 0) destDirs.push_back(runnerFonts);
-    }
+    fs::path shvi = gamePath(L"mods/duomp/shvi/shvi_core.dll");
+    if (!fileExists(shvi)) return false;
     wchar_t winDir[MAX_PATH] = {};
     if (GetWindowsDirectoryW(winDir, MAX_PATH) == 0) return false;
     fs::path sysFonts = fs::path(winDir) / L"Fonts";
-    struct FontChoice { const wchar_t* dest; const wchar_t* candidates[6]; };
-    const FontChoice choices[] = {
-        {L"segoeui.ttf", {L"Deng.ttf", L"simhei.ttf", L"msyh.ttc", L"simsun.ttc", L"Dengb.ttf", nullptr}},
-        {L"segoeuib.ttf", {L"Dengb.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"Deng.ttf", nullptr}},
-        {L"bahnschrift.ttf", {L"Dengb.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"Deng.ttf", nullptr}},
-    };
-    bool copied = false;
-    for (const auto& dir : destDirs) {
-        for (const auto& c : choices) {
-            fs::path dest = dir / c.dest;
-            if (fileExists(dest) && !isTtcFile(dest)) continue;
-            for (const wchar_t* const* cand = c.candidates; *cand; cand++) {
-                fs::path src = sysFonts / *cand;
-                if (!fileExists(src)) continue;
-                std::error_code ec;
-                ensureDir(dir);
-                fs::copy_file(src, dest, fs::copy_options::overwrite_existing, ec);
-                if (!ec) { copied = true; break; }
-            }
+    auto pick = [&](std::initializer_list<const wchar_t*> cands, size_t maxLen) -> std::string {
+        for (const wchar_t* c : cands) {
+            std::wstring w(c);
+            if (w.size() > maxLen) continue;
+            if (fileExists(sysFonts / w)) return wideToUtf8(w);
         }
+        return "";
+    };
+    // 文件名长度上限：segoeui.ttf=11、segoeuib.ttf=12、bahnschrift.ttf=14
+    std::string reg = pick({L"Deng.ttf", L"simhei.ttf", L"msyh.ttc", L"simsun.ttc", L"Dengb.ttf", L"msyhbd.ttc"}, 11);
+    std::string bold = pick({L"Dengb.ttf", L"Deng.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"simsun.ttc"}, 12);
+    std::string disp = pick({L"Dengb.ttf", L"Deng.ttf", L"simhei.ttf", L"msyhbd.ttc", L"msyh.ttc", L"simsun.ttc"}, 14);
+    if (reg.empty() || bold.empty() || disp.empty()) return false;
+
+    std::string content;
+    if (!readFile(shvi, content)) return false;
+    struct NamePatch { const char* orig; std::string to; };
+    const NamePatch namePatches[] = {
+        {"segoeui.ttf", reg}, {"segoeuib.ttf", bold}, {"bahnschrift.ttf", disp},
+    };
+    bool changed = false;
+    std::string applied;
+    for (const auto& np : namePatches) {
+        std::string from = std::string(np.orig) + '\0';
+        std::string to = np.to;
+        to.push_back('\0');
+        while (to.size() < from.size()) to.push_back('\0');
+        size_t pos = content.find(from);
+        if (pos == std::string::npos) {
+            if (content.find(np.to + '\0') != std::string::npos) applied += std::string(np.orig) + "→" + np.to + " ";
+            continue;
+        }
+        while (pos != std::string::npos) {
+            content.replace(pos, from.size(), to);
+            changed = true;
+            pos = content.find(from, pos + to.size());
+        }
+        applied += std::string(np.orig) + "→" + np.to + " ";
     }
-    if (copied) info += "已为 DuoMP 菜单准备中文字体（游戏目录 Fonts，重启游戏后生效）; ";
-    return copied;
+    if (!changed) {
+        if (!applied.empty()) info += "DuoMP 菜单字体已指向: " + applied;
+        return false;
+    }
+    if (!isFileWritable(shvi)) {
+        info += "DuoMP 字体补丁未能写入 shvi_core.dll（文件被占用，请重启游戏前重试）; ";
+        return false;
+    }
+    if (!backupOnce(shvi)) { info += "无法备份 shvi_core.dll; "; return false; }
+    if (!writeFile(shvi, content)) { info += "无法写入 shvi_core.dll; "; return false; }
+    info += "已把 DuoMP 菜单字体改为系统中文字体: " + applied;
+    return true;
 }
 
 static std::string applyAll(bool fromJob) {
@@ -955,7 +969,7 @@ static std::string applyAll(bool fromJob) {
     size_t keroCount = 0, viseCount = 0, patchCount = 0, labelCount = 0;
     std::string warn;
     std::string info;
-    ensureDuompOverlayFonts(info);
+    patchShviFontNames(info);
 
     if (const Json* files = manifest.get("files")) {
         if (files->isArray()) {
@@ -1480,11 +1494,21 @@ static void scriptMain() {
     }
 }
 
+// 尽早（ViceHook 加载插件时）在后台线程给 shvi_core.dll 打字体补丁：
+// DuoMP 在游戏标题映射后才加载 SHVI，因此必须在脚本 tick（要等十几秒）之前完成写盘。
+static DWORD WINAPI earlyFontPatchThread(LPVOID) {
+    std::string info;
+    if (patchShviFontNames(info)) logMsg("DuoMP 字体: " + info);
+    return 0;
+}
+
 BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         g_module = module;
         DisableThreadLibraryCalls(module);
         scriptRegister(module, scriptMain);
+        HANDLE th = CreateThread(nullptr, 0, earlyFontPatchThread, nullptr, 0, nullptr);
+        if (th) CloseHandle(th);
     } else if (reason == DLL_PROCESS_DETACH) {
         scriptUnregister(module);
     }

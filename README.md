@@ -16,7 +16,7 @@
 | **VISE 菜单 / VISE 插件页面** | 把英文→中文词条合并进 `plugins\locales\zh-CN.json`（已有键不覆盖） |
 | **Luau 脚本类模组**（如 Bank Heist Mod、Redline） | 以 `file-patch` 规则写入纯翻译覆盖层（例如 `scripts\lib\autozh_bhm_zh.luau`）并对脚本做一行接入补丁；支持备份与一键还原 |
 | **二进制内嵌文本 / 字体名**（如 x3GPS、Florinida FR、VIronMan） | 以 `binary-patch` 规则原地替换等长 ASCII/UTF-16LE 字符串（支持 `offset` 偏移直写，不改变文件长度与偏移；自动备份 `*.autozh.bak`） |
-| **DuoMP 联机模组 F6 菜单** | 以 `memory_only` 的 `binary-patch` 规则只在进程内等长替换 `mods\duomp\shvi\plugins\duomp.asi` 的界面文本（不改磁盘文件，不影响 DuoMP 启动器校验；按文本模式匹配，DuoMP 自动更新后仍尽量生效）；同时自动把系统中文字体复制到游戏目录 `Fonts\`，让 SHVI 覆盖层能渲染中文（首次准备字体后需重启一次游戏） |
+| **DuoMP 联机模组 F6 菜单** | 以 `memory_only` 的 `binary-patch` 规则只在进程内等长替换 `mods\duomp\shvi\plugins\duomp.asi` 的界面文本（不改磁盘文件，不影响 DuoMP 启动器校验；按文本模式匹配，DuoMP 自动更新后仍尽量生效）；同时把 `mods\duomp\shvi\shvi_core.dll` 里写死的三个西文字体文件名等长改成系统中文字体，让 SHVI 覆盖层能渲染中文 |
 | **游戏文本标签** | 运行时通过 ViceHook `textLabelSet` 替换语言包中的标签（`game-labels` 类型） |
 | **以后新装的模组** | 语言包按“模组/文件是否存在”自动检测；模组重装后下次启动或点“立即应用”即可重新套用中文 |
 
@@ -35,7 +35,7 @@
    - `mods\AutoZh\pack\manifest.json`
    - `mods\AutoZh\README.txt`
 4. 启动游戏。首次安装后建议进一次游戏再重启（或按 ViceHook 重载键）让 Kerosene 重新读取 `zh-CN.ini`。
-   如果装了 DuoMP：Auto-ZH 会自动在 `<game_scarlett_master.exe 所在目录>\Fonts\`（以及运行器根目录 `Fonts\`）准备中文字体（`segoeui.ttf` / `segoeuib.ttf` / `bahnschrift.ttf`，取自系统等线 DengXian，单文件 TTF）。SHVI 覆盖层只从游戏 exe 目录的 `Fonts\` 或 `C:\Windows\Fonts\` 加载字体，且只认单文件 TTF（不要用 `.ttc` 字体集合），这些字体在启动时加载，因此首次自动准备后请再重启一次游戏，F6 菜单中文才会正常显示。
+   如果装了 DuoMP：SHVI 覆盖层（`mods\duomp\shvi\shvi_core.dll`）写死从 `C:\Windows\Fonts\` 加载 `segoeui.ttf` / `segoeuib.ttf` / `bahnschrift.ttf`（西文字体，没有中文字形，中文会变成方框乱码）。v1.0.6 起 Auto-ZH 会在游戏启动早期（ViceHook 加载插件时）把 `shvi_core.dll` 里这三个文件名等长改成系统中文字体（等线 `Deng.ttf` / `Dengb.ttf`，其次 `simhei.ttf`、`msyh.ttc`），并自动备份为 `shvi_core.dll.autozh.bak`；改完重启一次游戏即可，之后每次启动（以及 DuoMP 更新后）都会自动重新检查并打补丁。
 
 ### 依赖
 
