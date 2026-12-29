@@ -93,9 +93,8 @@ static std::string wideToUtf8(const std::wstring& s) {
 }
 
 static void logMsg(const std::string& text) {
+    // ViceHook's log is safe from any thread; Kerosene's UI API is only called on the menu fiber.
     logLine(("[AutoZh] " + text).c_str());
-    const KeroseneApiV1* k = g_kerosene;
-    if (k && k->log) k->log(k->context, KEROSENE_LOG_INFO, text.c_str());
 }
 
 static void setStatus(const std::string& s) {
@@ -123,7 +122,7 @@ static void queueToast(const std::string& msg) {
     g_pendingToast = msg;
 }
 
-static void flushToast() {
+static void flushToast(bool fromKeroseneFiber) {
     std::string msg;
     {
         std::lock_guard<std::mutex> lk(g_stateMu);
@@ -131,7 +130,7 @@ static void flushToast() {
         msg.swap(g_pendingToast);
     }
     const KeroseneApiV1* k = g_kerosene;
-    if (k && k->notify) k->notify(k->context, msg.c_str());
+    if (fromKeroseneFiber && k && k->notify) k->notify(k->context, msg.c_str());
     else showNotification(msg.c_str());
 }
 
@@ -1044,7 +1043,7 @@ static void KEROSENE_CALL versionTextFn(void*, char* out, uint32_t capacity) {
 static void KEROSENE_CALL addonTick(void*, double dt) {
     static double elapsed = 0.0;
     elapsed += dt;
-    flushToast();
+    flushToast(true);
 
     // Safety net: if the ViceHook script did not run the auto-apply (e.g. load order), do it once shortly after.
     if (!g_autoTried.load() && elapsed > 0.4) {
@@ -1193,7 +1192,7 @@ static void scriptMain() {
     logMsg("ViceHook plugin loaded");
 
     for (;;) {
-        flushToast(); // Kerosene may not be there; show queued messages in the corner.
+        flushToast(false); // show queued messages in the corner (ViceHook API, safe on the script thread)
         WAIT(0);
     }
 }
