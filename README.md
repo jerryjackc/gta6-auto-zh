@@ -22,7 +22,7 @@
 - 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
 - 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
 - 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
-- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、x3GPS 0.4.0 原生菜单全量中文、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**。
+- 当前语言包已包含：Kerosene 0.15.x 补齐文本、Better Speedometer 设置页、**Kerosene-multiplayer / Kerosene Multi 1.5.0（111 条页面/聊天/语音/小组件/热键文本）**、VISE/Redline 页面词条、Bank Heist Mod 1.1.0 全量中文、Redline VISE 扩展页补丁、x3GPS 0.4.0 原生菜单全量中文、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**。
 
 ## 安装
 
@@ -145,6 +145,8 @@
 - 不带 `offset` 的规则会搜索 `from` 字节并替换（如 x3GPS 的 55 条文本）。
 - 若文件里已存在 `to` 字节则视为已应用；找不到 `from` 时跳过并提示，不会破坏原文件。
 - 第一次修改前会备份原文件（如 `mods\x3GPS.dll.autozh.bak`、`mods\Florinida FR.dll.autozh.bak`、`plugins\VIronMan.asi.autozh.bak`），可一键恢复。
+- **文件被游戏占用时的内存补丁（v1.0.3+）**：已加载的 DLL/ASI 会被 Windows 锁定，无法写回磁盘。此时 Auto-ZH 会按 PE 节区把文件偏移换算成内存地址，对已加载模块直接打内存补丁，当前这一局立即生效（例如 x3GPS、VIronMan、Florinida FR 的 DLL 字符串）；状态会记录“文件被占用，已通过内存补丁立即生效”。这类模组每次启动都会自动在内存里应用中文，无需额外操作。需要持久化到磁盘（或在模组未加载时）只要先关游戏再运行一次外部补丁脚本/语言包即可。
+- 注意：`FlorinidaHud.renderer` 是独立进程，若它已启动并锁住文件，内存补丁无法跨进程；请关闭游戏后运行 `florinida-fr/tools/patch-florinida.js` 持久化，或让 Auto-ZH 在启动早期写入成功。
 
 ### 5. `game-labels`（游戏文本标签）
 
@@ -180,7 +182,18 @@
 - `binary-patch` 仅适用于字符串独立的 ASCII/UTF-16LE 文本且中文长度不超过原串；若模组更新改变了字符串或布局，补丁会自动跳过而不会破坏文件。Florinida FR 的译文对照表仍缺 1 条（`Hamlet City`，疑为拼接/地名）以及 236 处属于长句后缀的重复文本（由完整长句条目覆盖）；HUD 中文排版若在特定分辨率下偏宽，属于 FlorinidaHud.renderer 固定布局限制。
 - 版权：`packs/florinida-fr.json` 的译文数据沿用 GPL-3.0-or-later（Florinida FR © ItsMK1，GPL-3.0）；`packs/ironman.json` 仅含译文差异，VIronMan © ApolloVulpez（All rights reserved），仅供用户在本机对自己合法下载的官方 0.3.0 文件做个人使用，请勿分发修改后的 ASI；本项目与两位作者均无关联或背书。
 - 覆盖层补丁依赖模组版本；模组更新后如 `from` 文本变化会记录“补丁未匹配”并跳过，不会破坏模组。
-- 修改 Kerosene/VISE 语言文件后若当前已在运行，需重载插件或重启游戏让语言表重新读取。
+- 修改 Kerosene/VISE 语言文件后若当前已在运行，需重载插件（ViceHook Insert）或重启游戏让语言表重新读取；Kerosene-multiplayer 的语言条目写入 `mods\Kerosene\locales\zh-CN.ini` 后请在下一局查看生效。
+
+### 排障：为什么某模组没自动汉化？
+
+1. 确认使用最新 Release（v1.0.3+，语言包 `2026.12.29.4`）；检查 `mods\AutoZh\pack\manifest.json` 的 `version` 是否最新。旧版压缩包没有 x3GPS 等语言包。
+2. 检查 `vise.log` 里的 `[AutoZh]` 行：会写明 `语言包 ... 已应用: ...` 与 `跳过 XXX（未检测到 路径）`、`内存补丁 ...` 或 `版本不匹配`。
+3. 确认模组文件位置：
+   - x3GPS：`mods\x3GPS.dll`（0.4.0）
+   - Kerosene-multiplayer：`mods\Multi.asi`（1.5.0）
+   - VIronMan：`plugins\VIronMan.asi`（0.3.0）
+   - Florinida FR：`mods\Florinida FR.dll` + `mods\FlorinidaHud.renderer`（1.0.0）
+4. 若从旧版升级：覆盖解压后先启动一次（Auto-ZH 会写入新词条/执行内存补丁），再重启一次或按 ViceHook 重载键让 Kerosene 重新读取 `zh-CN.ini`。
 
 ## 从源码构建
 

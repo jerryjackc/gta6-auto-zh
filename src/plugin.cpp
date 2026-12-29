@@ -512,6 +512,70 @@ static bool decodeBase64(const std::string& in, std::string& out) {
     return true;
 }
 
+// Can the file be opened for writing right now? Loaded DLL/ASI files are locked by Windows,
+// so binary patches for them must be applied to the loaded module memory instead.
+static bool isFileWritable(const fs::path& p) {
+    HANDLE h = CreateFileW(p.c_str(), GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                           nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    CloseHandle(h);
+    return true;
+}
+
+static bool sameModulePath(HMODULE mod, const fs::path& target) {
+    wchar_t buf[MAX_PATH * 4] = {};
+    DWORD n = GetModuleFileNameW(mod, buf, (DWORD)(sizeof(buf) / sizeof(buf[0])));
+    if (n == 0 || n >= sizeof(buf) / sizeof(buf[0])) return false;
+    wchar_t full[MAX_PATH * 4] = {};
+    DWORD m = GetFullPathNameW(target.c_str(), (DWORD)(sizeof(full) / sizeof(full[0])), full, nullptr);
+    if (m == 0 || m >= sizeof(full) / sizeof(full[0])) return false;
+    return _wcsicmp(buf, full) == 0;
+}
+
+// Map a file offset inside a loaded PE image to its virtual address in this process.
+static bool fileOffsetToVA(HMODULE mod, uint64_t fileOff, uint64_t len, void*& va) {
+    const auto* base = reinterpret_cast<const unsigned char*>(mod);
+    if (!base || fileOff + len < fileOff) return false;
+    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    if (dos->e_magic != IMAGE_DOS_SIGNATURE) return false;
+    const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
+    if (nt->Signature != IMAGE_NT_SIGNATURE || nt->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC) return false;
+    const IMAGE_SECTION_HEADER* sec = IMAGE_FIRST_SECTION(nt);
+    for (WORD i = 0; i < nt->FileHeader.NumberOfSections; i++, sec++) {
+        const uint64_t raw = sec->PointerToRawData;
+        const uint64_t rawSize = sec->SizeOfRawData;
+        if (fileOff >= raw && fileOff + len <= raw + rawSize) {
+            const uint64_t delta = fileOff - raw;
+            va = const_cast<unsigned char*>(base) + sec->VirtualAddress + delta;
+            return true;
+        }
+    }
+    return false;
+}
+
+template <typename RuleT>
+static size_t patchLoadedModuleMemory(const fs::path& target, const std::vector<std::pair<uint64_t, const RuleT*>>& planned) {
+    HMODULE mod = GetModuleHandleW(target.filename().c_str());
+    if (!mod || !sameModulePath(mod, target)) return 0;
+    size_t applied = 0;
+    for (const auto& item : planned) {
+        const RuleT& rule = *item.second;
+        void* va = nullptr;
+        if (!fileOffsetToVA(mod, item.first, rule.from.size(), va)) continue;
+        if (std::memcmp(va, rule.from.data(), rule.from.size()) == 0) {
+            DWORD oldProt = 0;
+            if (!VirtualProtect(va, rule.to.size(), PAGE_EXECUTE_READWRITE, &oldProt)) continue;
+            std::memcpy(va, rule.to.data(), rule.to.size());
+            VirtualProtect(va, rule.to.size(), oldProt, &oldProt);
+            FlushInstructionCache(GetCurrentProcess(), va, rule.to.size());
+            applied++;
+        } else if (std::memcmp(va, rule.to.data(), rule.to.size()) == 0) {
+            applied++; // already patched in memory
+        }
+    }
+    return applied;
+}
+
 // Patch binary files in place. from_base64/to_base64 must decode to the same byte length
 // so internal offsets and string references inside the binary stay valid.
 // Rules may carry an explicit byte `offset` (verified against from_bytes) so huge DLLs with
@@ -584,8 +648,7 @@ static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string&
             addWarn("未找到待修改文件: " + rel + "; ");
             continue;
         }
-        bool changed = false;
-        size_t fileCount = 0;
+        std::vector<std::pair<uint64_t, const Rule*>> planned;
         for (const Rule& rule : kv.second) {
             if (rule.hasOffset) {
                 if (rule.offset + rule.from.size() > content.size()) {
@@ -595,8 +658,7 @@ static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string&
                 char* at = content.data() + rule.offset;
                 if (std::memcmp(at, rule.from.data(), rule.from.size()) == 0) {
                     std::memcpy(at, rule.to.data(), rule.to.size());
-                    changed = true;
-                    fileCount++;
+                    planned.emplace_back(rule.offset, &rule);
                 } else if (std::memcmp(at, rule.to.data(), rule.to.size()) == 0) {
                     // already applied
                 } else {
@@ -611,16 +673,29 @@ static size_t applyBinaryPatch(const Json& pack, std::string& warn, std::string&
                 }
                 while (pos != std::string::npos) {
                     content.replace(pos, rule.from.size(), rule.to);
-                    fileCount++;
-                    changed = true;
+                    planned.emplace_back((uint64_t)pos, &rule);
                     pos = content.find(rule.from, pos + rule.to.size());
                 }
             }
         }
-        if (changed) {
-            if (!backupOnce(target)) { addWarn("无法备份 " + rel + "; "); continue; }
-            if (writeFile(target, content)) count += fileCount;
-            else addWarn("无法写入 " + rel + "; ");
+        if (!planned.empty()) {
+            if (isFileWritable(target)) {
+                if (!backupOnce(target)) { addWarn("无法备份 " + rel + "; "); continue; }
+                if (writeFile(target, content)) count += planned.size();
+                else addWarn("无法写入 " + rel + "; ");
+            } else {
+                // Loaded DLL/ASI files are locked by Windows while the game runs: patch the
+                // loaded module image in memory so the translation still takes effect now.
+                size_t memCount = patchLoadedModuleMemory<Rule>(target, planned);
+                if (memCount > 0) {
+                    count += memCount;
+                    logMsg("文件被占用，已通过内存补丁立即生效: " + rel);
+                    info += "内存补丁 " + rel + "; ";
+                    if (memCount < planned.size()) addWarn("部分二进制补丁未能应用（" + rel + "）; ");
+                } else {
+                    addWarn("无法写入（文件被游戏占用，且未定位到已加载模块；关闭游戏后运行预处理或在下次启动前应用）: " + rel + "; ");
+                }
+            }
         }
     }
     return count;
