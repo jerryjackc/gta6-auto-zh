@@ -2,7 +2,7 @@
   "schema": 1,
   "type": "file-patch",
   "id": "redline-suite-zh",
-  "name": "Redline 套件 1.0.9 简体中文（VISE 扩展页）",
+  "name": "Redline 套件 1.1.2 简体中文（VISE 扩展页 + 手机面板）",
   "detect": [
     "scripts/Redline.luau"
   ],
@@ -19,18 +19,23 @@
     },
     {
       "path": "scripts/Redline.luau",
-      "from": "if found then notice(sharing() and \"Backfire.asi detected. Redline exhaust effects held.\" or \"Backfire.asi detected. Full mode allows overlapping exhaust.\") end",
-      "to": "if found then notice(sharing() and \"检测到 Backfire.asi。Redline 排气效果已暂停。\" or \"检测到 Backfire.asi。“完全”模式允许排气效果叠加。\") end"
+      "from": "    if found then notice(sharing() and \"Backfire.asi detected. Redline exhaust effects held.\" or \"Backfire.asi detected. Full mode allows overlapping exhaust.\") end",
+      "to": "    if found then notice(sharing() and \"检测到 Backfire.asi。Redline 排气效果已暂停。\" or \"检测到 Backfire.asi。“完全”模式允许排气效果叠加。\") end"
     },
     {
       "path": "scripts/Redline.luau",
-      "from": "notice(\"Check \"..table.concat(missing,\", \")..\". Install the latest full Redline download.\")",
-      "to": "notice(\"请检查缺失内容：\"..table.concat(missing,\", \")..\"。请安装最新完整版 Redline。\")"
+      "from": "    if bit32.band(n,4)~=0 then table.insert(missing,\"suite files\") end",
+      "to": "    if bit32.band(n,4)~=0 then table.insert(missing,\"套件文件\") end"
     },
     {
       "path": "scripts/Redline.luau",
-      "from": "notice(sharing() and \"KZIOX detected. Redline exhaust and turbo effects held.\" or \"KZIOX detected. Full mode allows overlapping effects.\")",
-      "to": "notice(sharing() and \"检测到 KZIOX。Redline 排气与涡轮效果已暂停。\" or \"检测到 KZIOX。“完全”模式允许效果叠加。\")"
+      "from": "    notice(\"Check \"..table.concat(missing,\", \")..\". Install the latest full Redline download.\")",
+      "to": "    notice(\"请检查缺失内容：\"..table.concat(missing,\", \")..\"。请安装最新完整版 Redline。\")"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            notice(sharing() and \"KZIOX detected. Redline exhaust and turbo effects held.\" or \"KZIOX detected. Full mode allows overlapping effects.\")",
+      "to": "            notice(sharing() and \"检测到 KZIOX。Redline 排气与涡轮效果已暂停。\" or \"检测到 KZIOX。“完全”模式允许效果叠加。\")"
     },
     {
       "path": "scripts/Redline.luau",
@@ -49,8 +54,173 @@
     },
     {
       "path": "scripts/Redline.luau",
-      "from": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline Suite\",\"Engine, exhaust, rev matching and boost\")\n    p:add_toggle(\"master\",\"Enable Redline\",\"Keep individual choices when off.\",master,function(v) change(0,v) end)\n    for _,i in order do\n        p:add_toggle(\"option\"..i,rows[i],i==18 and \"Optional air sound under load. Requires Electric motors.\" or \"\",enabled(i),function(v) change(i,v) end)\n    end\n    p:add_action(\"level\",levelLabel(),\"Redline audio only. Lower by 10%, then wrap to 100%. Use VISE Plugins for left and right.\",function()\n        setLevel(string.format(\"%X\",(tonumber(level,16)+10)%11))\n    end)\n    for i=1,8 do\n        local id=\"mix\"..i\n        if i<=2 then\n            p:add_toggle(id,titles[i],\"Requires Exhaust flames. Pops stay independent.\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)\n        else\n            p:add_action(id,mixLabel(i),\"Select to lower by 10%. Wraps to 100% after mute. Use VISE Plugins for sliders.\",function()\n                setMix(i,string.format(\"%X\",(tonumber(mix:sub(i,i),16)+10)%11))\n            end)\n        end\n    end\n    p:add_action(\"compat\",compatLabel(),\"Auto detects KZIOX and Backfire.asi. Share holds exhaust and turbo. Full uses your saved choices.\",function()\n        setMode((compat+1)%3)\n    end)\n    p:add_action(\"reset\",\"Restore defaults\",\"Reset settings. Downshift blips and EV intake default to off.\",function()",
-      "to": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline 套件\",\"引擎、排气、降档补油与增压\")\n    p:add_toggle(\"master\",\"启用 Redline\",\"关闭时保留各项单独选择。\",master,function(v) change(0,v) end)\n    for _,i in order do\n        p:add_toggle(\"option\"..i,rows[i],i==18 and \"可选：高负载时的进气声。需要开启“电动机声”。\" or \"\",enabled(i),function(v) change(i,v) end)\n    end\n    p:add_action(\"level\",levelLabel(),\"仅 Redline 音频。每次降低 10%，到 100% 后循环。左右调整请用 VISE 插件页。\",function()\n        setLevel(string.format(\"%X\",(tonumber(level,16)+10)%11))\n    end)\n    for i=1,8 do\n        local id=\"mix\"..i\n        if i<=2 then\n            p:add_toggle(id,titles[i],\"需要开启“排气管火焰”。“回火”保持独立。\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)\n        else\n            p:add_action(id,mixLabel(i),\"选择后降低 10%。静音后循环回 100%。滑块请用 VISE 插件页。\",function()\n                setMix(i,string.format(\"%X\",(tonumber(mix:sub(i,i),16)+10)%11))\n            end)\n        end\n    end\n    p:add_action(\"compat\",compatLabel(),\"自动检测 KZIOX 和 Backfire.asi。“共享”会暂停排气与涡轮效果。“完全”使用你保存的选择。\",function()\n        setMode((compat+1)%3)\n    end)\n    p:add_action(\"reset\",\"恢复默认\",\"重置设置。“降档补油回火”和“电动车进气声”默认关闭。\",function()"
+      "from": "local styleRows={\n    {\"Drive mode\",{\"Street\", \"Quiet\", \"Race\", \"Show\"},\"Street keeps your mix. Quiet holds pops. Show unlocks optional events.\"},\n    {\"Flame color\",{\"Fitted\", \"Amber\", \"Blue\", \"Violet\", \"Red\", \"Green\", \"White\"},\"Player flames only. Nitrous keeps its blue tint.\"},\n    {\"Flame size\",{\"Normal\", \"Small\", \"Medium\", \"Large\"},\"Player only. Heat, traffic and frame protection stay independent.\"},\n    {\"Engine character\",{\"Auto\", \"Touring\", \"Sport\"},\"Changes the engine load blend. No changes to power or gear ratios.\"},\n    {\"Crowd reactions\",{\"Off\", \"On\"},\"Bystanders may watch, film, approach, cheer or disapprove.\"},\n    {\"Noise warnings\",{\"Off\", \"On\"},\"Nearby officers can warn you after repeated loud events.\"},\n    {\"One star after warning\",{\"Off\", \"On\"},\"Show only. Requires a visible warning and repeated noise.\"},\n    {\"Rev replies\",{\"Off\", \"On\"},\"Show mode. Rev and release beside slow traffic. A nearby driver can rev back. Requires engine audio.\"},\n    {\"Parked alarms\",{\"Off\", \"On\"},\"Show mode. Loud revs or pops near empty parked cars can set off several alarms.\"},\n    {\"Nitrous effects\",{\"Off\", \"On\"},\"Requires fitted NOS. Follows burble and flame switches.\"},\n    {\"Room reflections\",{\"Off\", \"On\"},\"Engine reflections in covered spaces. Changes apply on resume.\"},\n    {\"Add-on matching\",{\"Off\", \"On\"},\"Only exact known aliases. Unknown vehicles keep original audio.\"},\n}",
+      "to": "local styleRows={\n    {\"驾驶模式\",{\"街道\", \"安静\", \"竞速\", \"展示\"},\"街道保留你的混音；安静抑制回火；展示解锁可选事件。\"},\n    {\"火焰颜色\",{\"原厂\", \"琥珀\", \"蓝色\", \"紫罗兰\", \"红色\", \"绿色\", \"白色\"},\"仅影响玩家车辆火焰；氮气加速保持蓝色调。\"},\n    {\"火焰大小\",{\"标准\", \"小\", \"中\", \"大\"},\"仅影响玩家车辆；热量、车流与帧数保护保持独立。\"},\n    {\"引擎声线\",{\"自动\", \"巡航\", \"运动\"},\"改变引擎负载混音，不改变动力或齿比。\"},\n    {\"人群反应\",{\"关闭\", \"开启\"},\"路人可能围观、拍摄、靠近、欢呼或反感。\"},\n    {\"噪音警告\",{\"关闭\", \"开启\"},\"附近警察可能在多次噪音后对你发出警告。\"},\n    {\"警告后升一星\",{\"关闭\", \"开启\"},\"仅“展示”模式生效；需要已出现可视警告且多次制造噪音。\"},\n    {\"轰油门回应\",{\"关闭\", \"开启\"},\"仅“展示”模式生效；在慢速车流旁轰油门再松开，附近司机可能回应；需要引擎音效。\"},\n    {\"停放车辆警报\",{\"关闭\", \"开启\"},\"仅“展示”模式生效；在无人停放车辆旁大声轰油门或回火可能触发多辆车的警报。\"},\n    {\"氮气效果\",{\"关闭\", \"开启\"},\"需要已安装 NOS；跟随排气咕噜与火焰开关。\"},\n    {\"室内反射\",{\"关闭\", \"开启\"},\"有顶棚空间中的引擎回声；取消暂停后生效。\"},\n    {\"附加车匹配\",{\"关闭\", \"开启\"},\"仅匹配已知的精确别名；未知车辆保留原版音效。\"},\n}"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Audio levels\",\"level\",\"mix3\",\"mix4\",\"mix5\",\"mix6\",\"mix7\",\"mix8\"},",
+      "to": "        {\"音量调节\",\"level\",\"mix3\",\"mix4\",\"mix5\",\"mix6\",\"mix7\",\"mix8\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Engine and shifts\",\"option6\",\"option7\",\"option8\",\"option5\",\"style4\",\"style11\",\"option9\",\"option18\"},",
+      "to": "        {\"引擎与换挡\",\"option6\",\"option7\",\"option8\",\"option5\",\"style4\",\"style11\",\"option9\",\"option18\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Pops and exhaust\",\"option1\",\"option2\",\"option15\",\"option16\",\"option13\",\"option4\"},",
+      "to": "        {\"回火与排气\",\"option1\",\"option2\",\"option15\",\"option16\",\"option13\",\"option4\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Flames and heat\",\"option3\",\"option17\",\"mix1\",\"mix2\",\"style2\",\"style3\",\"flamecontact\",\"style10\"},",
+      "to": "        {\"火焰与热量\",\"option3\",\"option17\",\"mix1\",\"mix2\",\"style2\",\"style3\",\"flamecontact\",\"style10\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Turbo and supercharger\",\"option10\",\"option11\",\"option14\",\"option12\"},",
+      "to": "        {\"涡轮与机械增压\",\"option10\",\"option11\",\"option14\",\"option12\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Street reactions\",\"style5\",\"style8\",\"style9\",\"style6\",\"style7\"},",
+      "to": "        {\"街头反应\",\"style5\",\"style8\",\"style9\",\"style6\",\"style7\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        {\"Compatibility and reset\",\"style12\",\"compat\",\"reset\"},",
+      "to": "        {\"兼容与重置\",\"style12\",\"compat\",\"reset\"},"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        p:add_action(key,g[1]..\"  >\",\"Open Redline settings.\",function() showRows(i) end)",
+      "to": "        p:add_action(key,g[1]..\"  >\",\"打开 Redline 设置。\",function() showRows(i) end)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_action(\"home\",\"<  Redline Suite\",\"Return to all sections.\",function() showRows(0) end)",
+      "to": "    p:add_action(\"home\",\"<  Redline 套件\",\"返回所有分区。\",function() showRows(0) end)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_action(\"next\",\"Next setting\",\"Cycle through settings when VISE is nearly full.\",function()",
+      "to": "    p:add_action(\"next\",\"下一项设置\",\"当 VISE 容量接近已满时循环切换设置。\",function()"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            p:set_label(\"next\",\"Next setting  (\"..pos..\"/\"..#flat..\")\")",
+      "to": "            p:set_label(\"next\",\"下一项设置  (\"..pos..\"/\"..#flat..\")\")"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            p:set_label(\"home\",\"<  Redline Suite  /  \"..g[1])",
+      "to": "            p:set_label(\"home\",\"<  Redline 套件  /  \"..g[1])"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline Suite\",\"Engine, exhaust, rev matching and boost\")",
+      "to": "    local p=candidate:add_menu(\"ywsav.redline\",\"Redline 套件\",\"引擎、排气、补油与增压\")"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_toggle(\"master\",\"Enable Redline\",\"Keep individual choices when off.\",master,function(v) change(0,v) end)",
+      "to": "    p:add_toggle(\"master\",\"启用 Redline\",\"关闭时保留各项单独设置。\",master,function(v) change(0,v) end)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        p:add_toggle(\"option\"..i,rows[i],i==1 and \"Stopped with a tuned exhaust, hold brake, throttle and handbrake together (L2 + R2 + X on PlayStation). Handbrake + throttle alone free-revs.\" or i==18 and \"Optional air sound under load. Requires Electric motors.\" or \"\",enabled(i),function(v) change(i,v) end)",
+      "to": "        p:add_toggle(\"option\"..i,rows[i],i==1 and \"改装排气静止时，同时按住刹车、油门和手刹（PlayStation 为 L2 + R2 + X）。仅手刹加油门只会原地轰油门。\" or i==18 and \"可选：高负载时的进气声。需要开启“电动机声”。\" or \"\",enabled(i),function(v) change(i,v) end)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_action(\"level\",levelLabel(),\"Redline audio only. Lower by 10%, then wrap to 100%. Use VISE Plugins for left and right.\",function()",
+      "to": "    p:add_action(\"level\",levelLabel(),\"仅调整 Redline 音频。每次降低 10%，到 100% 后循环。左右调整请使用 VISE 插件页。\",function()"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            p:add_toggle(id,titles[i],\"Requires Exhaust flames. Pops stay independent.\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)",
+      "to": "            p:add_toggle(id,titles[i],\"需要开启“排气管火焰”；“回火”保持独立。\",mix:sub(i,i)==\"1\",function(v) setMix(i,v and \"1\" or \"0\") end)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            p:add_action(id,mixLabel(i),\"Select to lower by 10%. Wraps to 100% after mute. Use VISE Plugins for sliders.\",function()",
+      "to": "            p:add_action(id,mixLabel(i),\"选择后降低 10%；静音后循环回 100%。滑块请使用 VISE 插件页。\",function()"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_toggle(\"flamecontact\",\"Ignite pedestrians on repeated hits\",\"Show only. Two large bursts must hit the same pedestrian. Fire can cause harm and attract police.\",contact,function(v)",
+      "to": "    p:add_toggle(\"flamecontact\",\"反复命中点燃行人\",\"仅“展示”模式生效；两次大火焰爆发必须命中同一名行人。火焰可能造成伤害并引来警察。\",contact,function(v)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_action(\"compat\",compatLabel(),\"Auto detects KZIOX and Backfire.asi. Share holds exhaust and turbo. Full uses your saved choices.\",function()",
+      "to": "    p:add_action(\"compat\",compatLabel(),\"自动检测 KZIOX 和 Backfire.asi。“共享”会暂停排气与涡轮效果。“完全”使用你保存的选择。\",function()"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    p:add_action(\"reset\",\"Restore defaults\",\"Reset settings. Downshift blips and EV intake default to off.\",function()",
+      "to": "    p:add_action(\"reset\",\"恢复默认\",\"重置设置。“降档补油回火”和“电动车进气声”默认关闭。\",function()"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    local headings = {\"Audio mixer\",\"Engine & shifts\",\"Pops & exhaust\",\"Flames & heat\",\"Forced induction\",\"Street reactions\",\"Preferences\"}",
+      "to": "    local headings = {\"混音器\",\"引擎与换挡\",\"回火与排气\",\"火焰与热量\",\"强制进气\",\"街头反应\",\"偏好设置\"}"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    local names = {\n        master=\"Enable Redline\", level=\"Master volume\", compat=\"Exhaust sharing\",\n        flamecontact=\"Flame contact\",reset=\"Restore defaults\",option2=\"Lift-off & anti-lag\",\n        option5=\"Downshift blips\",option8=\"Lift & shift accents\",option10=\"Turbo spool\",option11=\"Blow-off valve\",\n        style7=\"One-star escalation\",style11=\"Room reflections\",mix1=\"Heat glow\",mix2=\"Hot smoke\",\n        mix3=\"Engine & startup\",mix4=\"Exhaust pops\",mix7=\"Blow-off & flutter\",\n    }",
+      "to": "    local names = {\n        master=\"启用 Redline\", level=\"总音量\", compat=\"排气共享\",\n        flamecontact=\"火焰接触\",reset=\"恢复默认\",option2=\"收油回火与反迟滞\",\n        option5=\"降档补油回火\",option8=\"收油与换挡音效\",option10=\"涡轮起压\",option11=\"泄压阀\",\n        style7=\"警告后升一星\",style11=\"室内反射\",mix1=\"热浪辉光\",mix2=\"高温烟雾\",\n        mix3=\"引擎与启动\",mix4=\"排气回火\",mix7=\"泄压与喘振\",\n    }"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "    local hints = {\n        master=\"Your settings stay saved when off.\",style1=\"Show unlocks street events.\",\n        option1=\"Hold brake, gas and handbrake.\", option18=\"Requires an electric motor.\",\n        mix1=\"Requires exhaust flames.\",mix2=\"Requires exhaust flames.\",\n        style7=\"Show only. Requires noise warnings.\",style8=\"Show only. Rev near slow traffic.\",\n        style9=\"Show only. Rev near parked cars.\",style10=\"Requires fitted nitrous.\",\n        flamecontact=\"Show only. Big flames can ignite NPCs.\",\n        compat=\"Share yields exhaust and turbo effects.\",\n        reset=\"Resets all Redline settings and levels.\",\n    }",
+      "to": "    local hints = {\n        master=\"关闭时你的设置仍会保存。\",style1=\"“展示”模式解锁街头事件。\",\n        option1=\"同时按住刹车、油门和手刹。\", option18=\"需要电动机。\",\n        mix1=\"需要开启排气管火焰。\",mix2=\"需要开启排气管火焰。\",\n        style7=\"仅“展示”模式生效；需要开启噪音警告。\",style8=\"仅“展示”模式生效；在慢速车流旁轰油门。\",\n        style9=\"仅“展示”模式生效；在停放车辆旁轰油门。\",style10=\"需要已安装氮气。\",\n        flamecontact=\"仅“展示”模式生效；大火焰可点燃 NPC。\",\n        compat=\"“共享”会让出排气与涡轮效果。\",\n        reset=\"重置所有 Redline 设置与级别。\",\n    }"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            if row[2][1]==\"Off\" then return explicit or row[1],n==1 end",
+      "to": "            if row[2][1]==\"关闭\" then return explicit or row[1],n==1 end"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        text(\"AUDIO\",579,82,24,muted,\"right\",164,true)",
+      "to": "        text(\"音频\",579,82,24,muted,\"right\",164,true)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        local title=confirm and \"Reset settings?\" or headings[section] or \"Sound controls\"",
+      "to": "        local title=confirm and \"重置设置？\" or headings[section] or \"声音控制\""
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            text(\"Restore all sound and effect settings\",40,274,29,ink,\"left\",541)\n            text(\"to their original Redline values?\",40,318,29,ink,\"left\",541)\n            list={\"Cancel\",\"Restore defaults\"}",
+      "to": "            text(\"将所有声音与效果设置\",40,274,29,ink,\"left\",541)\n            text(\"恢复为 Redline 原始值？\",40,318,29,ink,\"left\",541)\n            list={\"取消\",\"恢复默认\"}"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "                text(v and \"On\" or \"Off\",509,ty+2,26,focus and bg or (v and ink or muted),\"right\",64)",
+      "to": "                text(v and \"开启\" or \"关闭\",509,ty+2,26,focus and bg or (v and ink or muted),\"right\",64)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            if not master and section~=0 then hint=\"Redline is off. Edits are still saved.\"\n            elseif not hint and sharing() then hint=\"Sharing exhaust and turbo effects.\" end\n            text(hint or (section>0 and \"L1 / R1    Previous / next section\" or \"Choose a section to adjust settings.\"),309,918,23,muted,\"center\",546)",
+      "to": "            if not master and section~=0 then hint=\"Redline 已关闭，修改仍会保存。\"\n            elseif not hint and sharing() then hint=\"正在共享排气与涡轮效果。\" end\n            text(hint or (section>0 and \"L1 / R1    上一分区 / 下一分区\" or \"选择分区以调整设置。\"),309,918,23,muted,\"center\",546)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "        text(keyboard and \"Arrows   Adjust     Enter   Select     Backspace   Back\" or \"D-pad   Adjust      X / A   Select      O / B   Back\",309,981,22,ink,\"center\",550,true)",
+      "to": "        text(keyboard and \"方向键  调整     回车  选择     退格  返回\" or \"十字键  调整      X / A  选择      O / B  返回\",309,981,22,ink,\"center\",550,true)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "                    local id,why=phone.app_add(\"ywsav_redline_audio\",\"Redline Audio\",icon)",
+      "to": "                    local id,why=phone.app_add(\"ywsav_redline_audio\",\"Redline 音频\",icon)"
+    },
+    {
+      "path": "scripts/Redline.luau",
+      "from": "            if not phone.overlay_set(tile,true,\"Redline Audio\") then return end",
+      "to": "            if not phone.overlay_set(tile,true,\"Redline 音频\") then return end"
     }
   ]
 }
