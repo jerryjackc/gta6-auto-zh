@@ -2,7 +2,7 @@
   "schema": 1,
   "type": "file-patch",
   "id": "redline-suite-zh",
-  "name": "Redline 套件 1.1.2 简体中文（VISE 扩展页 + 手机面板）",
+  "name": "Redline 套件 1.1.3 简体中文（VISE 扩展页 + 手机面板）",
   "detect": [
     "scripts/Redline.luau"
   ],
