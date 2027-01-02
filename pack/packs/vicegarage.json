@@ -1,0 +1,768 @@
+{
+  "schema": 1,
+  "type": "binary-patch",
+  "id": "vicegarage-zh",
+  "name": "ViceGarage 0.6.1 简体中文（内嵌语言资源二进制补丁）",
+  "description": "ViceGarage.asi 通过 Windows 资源选择语言（LANG_ZH_CN / LANG_ZH_TW，对应游戏 zh-hans/zh-cn 与 zh-hant），但 0.6.1 只内嵌了繁体 LANG_ZH_TW，简中游戏会回退成英文。本补丁把内嵌资源名等长改为 LANG_ZH_CN，并把 RT_RCDATA 内 134 条 JSON 译文中的 125 条等长转为简体（另 9 条繁简同形），共 126 条偏移规则（1 条资源名 + 125 条译文）；不改文件长度与偏移，自动备份为 ViceGarage.asi.autozh.bak。",
+  "detect": [
+    "plugins/ViceGarage.asi"
+  ],
+  "patches": [
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 798194,
+      "from_base64": "TABBAE4ARwBfAFoASABfAFQAVwA=",
+      "to_base64": "TABBAE4ARwBfAFoASABfAEMATgA="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490533,
+      "from_base64": "IuWug+W3suaQjeWjnuaIluiiq+S/ruaUuSI=",
+      "to_base64": "IuWug+W3suaNn+Wdj+aIluiiq+S/ruaUuSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490605,
+      "from_base64": "IuWug+S4jeaYr+atpOeJiOacrOeahOi7iui8m+a4heWWriI=",
+      "to_base64": "IuWug+S4jeaYr+atpOeJiOacrOeahOi9pui+hua4heWNlSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490654,
+      "from_base64": "IjEg6Lyb6LuKIg==",
+      "to_base64": "IjEg6L6G6L2mIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490685,
+      "from_base64": "Intjb3VudH0g6Lyb6LuKIg==",
+      "to_base64": "Intjb3VudH0g6L6G6L2mIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490725,
+      "from_base64": "IuS4jeWcqOi7iuW6q+S4rSI=",
+      "to_base64": "IuS4jeWcqOi9puW6k+S4rSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490780,
+      "from_base64": "IuWBnOatoumgkOeVmSB7bnVtYmVyfSDomZ/ou4rkvY0i",
+      "to_base64": "IuWBnOatoumihOeVmSB7bnVtYmVyfSDlj7fovabkvY0i"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490851,
+      "from_base64": "IueCuuWug+mgkOeVmSB7bnVtYmVyfSDomZ/ou4rkvY0i",
+      "to_base64": "IuS4uuWug+mihOeVmSB7bnVtYmVyfSDlj7fovabkvY0i"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1490942,
+      "from_base64": "IuatpOi7iuS9jeacg+S/neeVmee1pumAmei8m+i7iu+8jOebtOWIsOS9oOizo+aOieWug+OAgiI=",
+      "to_base64": "IuatpOi9puS9jeS8muS/neeVmee7mei/mei+hui9pu+8jOebtOWIsOS9oOWNluaOieWug+OAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491084,
+      "from_base64": "IuWFtuS7lui7iuS4jeacg+WBnOmAsuS+hu+8jOmAmei8m+i7iuWkluWHuuaZguS5n+S4gOaoo+OAguizo+aOieW+jOe1kOadn+OAgiI=",
+      "to_base64": "IuWFtuS7lui9puS4jeS8muWBnOi/m+adpe+8jOi/mei+hui9puWkluWHuuaXtuS5n+S4gOagt+OAguWNluaOieWQjue7k+adn+OAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491198,
+      "from_base64": "IumgkOeVmSI=",
+      "to_base64": "IumihOeVmSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491238,
+      "from_base64": "IntsaXN0fe+8jOWPpuaciSB7Y291bnR9IOmghSI=",
+      "to_base64": "IntsaXN0fe+8jOWPpuaciSB7Y291bnR9IOmhuSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491288,
+      "from_base64": "IuWCmeS7vei7iui8myI=",
+      "to_base64": "IuWkh+S7vei9pui+hiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491324,
+      "from_base64": "IuWwmueEoeWCmeS7vSI=",
+      "to_base64": "IuWwmuaXoOWkh+S7vSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491380,
+      "from_base64": "IuatpOWtmOaqlOaykuacieWPr+WCmeS7veeahOi7iuOAgiI=",
+      "to_base64": "IuatpOWtmOaho+ayoeacieWPr+Wkh+S7veeahOi9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491431,
+      "from_base64": "IuWCmeS7vSI=",
+      "to_base64": "IuWkh+S7vSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491537,
+      "from_base64": "IuaKiuS9oOeahOi7iuWvq+WFpeaqlOahiO+8mueDpOa8huOAgembtuS7tuOAgei7iueJjOiIh+i7iuS9jeOAguatpOWtmOaqlOiIh+WFtuS7luWtmOaqlOmDveiDveeUqOOAgiI=",
+      "to_base64": "IuaKiuS9oOeahOi9puWGmeWFpeaho+ahiO+8mueDpOa8huOAgembtuS7tuOAgei9pueJjOS4jui9puS9jeOAguatpOWtmOaho+S4juWFtuS7luWtmOaho+mDveiDveeUqOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491714,
+      "from_base64": "IuWPluS7o+WCmeS7ve+8n+WCmeS7veaciSB7ZGF0ZX0g55qEIHtjYXJzfe+8jOatpOWtmOaqlOaciSB7bm93feOAgiI=",
+      "to_base64": "IuWPluS7o+Wkh+S7ve+8n+Wkh+S7veaciSB7ZGF0ZX0g55qEIHtjYXJzfe+8jOatpOWtmOaho+aciSB7bm93feOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491803,
+      "from_base64": "IumChOWOn+i7iui8myI=",
+      "to_base64": "Iui/mOWOn+i9pui+hiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491849,
+      "from_base64": "IuWwmueEoeWCmeS7veOAgiI=",
+      "to_base64": "IuWwmuaXoOWkh+S7veOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491907,
+      "from_base64": "IuWCmeS7veeEoeazleS9v+eUqO+8mnt3aHl944CCIg==",
+      "to_base64": "IuWkh+S7veaXoOazleS9v+eUqO+8mnt3aHl944CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1491966,
+      "from_base64": "IuWCmeS7veS4reaciSAxIOi8m+i7iiI=",
+      "to_base64": "IuWkh+S7veS4reaciSAxIOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492024,
+      "from_base64": "IuWCmeS7veS4reaciSB7Y291bnR9IOi8m+i7iiI=",
+      "to_base64": "IuWkh+S7veS4reaciSB7Y291bnR9IOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492121,
+      "from_base64": "IuS9oOmcgOimgei7iuWOn+acrOaJgOWcqOeahOi7iuW6q+OAgue8uuWwke+8mntnYXJhZ2VzfeOAgiI=",
+      "to_base64": "IuS9oOmcgOimgei9puWOn+acrOaJgOWcqOeahOi9puW6k+OAgue8uuWwke+8mntnYXJhZ2VzfeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492232,
+      "from_base64": "IuS9oOeahOi7iuW6q+mChOmcgOimgSAxIOWAi+epuui7iuS9jeOAgiI=",
+      "to_base64": "IuS9oOeahOi9puW6k+i/mOmcgOimgSAxIOS4quepuui9puS9jeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492332,
+      "from_base64": "IuS9oOeahOi7iuW6q+mChOmcgOimgSB7Y291bnR9IOWAi+epuui7iuS9jeOAgiI=",
+      "to_base64": "IuS9oOeahOi9puW6k+i/mOmcgOimgSB7Y291bnR9IOS4quepuui9puS9jeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492428,
+      "from_base64": "IuWCmeS7veS4reeahOi7iuWcqOatpOWtmOaqlOmDveacieOAgiI=",
+      "to_base64": "IuWkh+S7veS4reeahOi9puWcqOatpOWtmOaho+mDveacieOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492482,
+      "from_base64": "IumChOWOnyI=",
+      "to_base64": "Iui/mOWOnyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492572,
+      "from_base64": "IuW4tuWbnuatpOWtmOaqlOaykuacieeahOi7iu+8jOWFtuS7lui7iue2reaMgeS4jeiuiuOAgiI=",
+      "to_base64": "IuW4puWbnuatpOWtmOaho+ayoeacieeahOi9pu+8jOWFtuS7lui9pue7tOaMgeS4jeWPmOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492715,
+      "from_base64": "IuW4tuWbniAxIOi8m+i7iu+8n+atpOWtmOaqlOaykuacieWug++8jOWFtuS7lui7iue2reaMgeS4jeiuiuOAgiI=",
+      "to_base64": "IuW4puWbniAxIOi+hui9pu+8n+atpOWtmOaho+ayoeacieWug++8jOWFtuS7lui9pue7tOaMgeS4jeWPmOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492876,
+      "from_base64": "IuW4tuWbniB7Y291bnR9IOi8m+i7iu+8n+atpOWtmOaqlOaykuacieWug+WAke+8jOWFtuS7lui7iue2reaMgeS4jeiuiuOAgiI=",
+      "to_base64": "IuW4puWbniB7Y291bnR9IOi+hui9pu+8n+atpOWtmOaho+ayoeacieWug+S7rO+8jOWFtuS7lui9pue7tOaMgeS4jeWPmOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1492979,
+      "from_base64": "IuW4tuWbnumBuuWkseeahOi7iiI=",
+      "to_base64": "IuW4puWbnumBl+WkseeahOi9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493027,
+      "from_base64": "IuaciSAxIOS7vea4heWWruWPr+mBuCI=",
+      "to_base64": "IuaciSAxIOS7vea4heWNleWPr+mAiSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493085,
+      "from_base64": "IuaciSB7Y291bnR9IOS7vea4heWWruWPr+mBuCI=",
+      "to_base64": "IuaciSB7Y291bnR9IOS7vea4heWNleWPr+mAiSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493196,
+      "from_base64": "IumBuOS4gOWAi+Wug+WAkemDvemChOWcqOeahOaZgumWk+OAguWPquacieS9oOaykuacieeahOi7iuacg+WbnuS+huOAgiI=",
+      "to_base64": "IumAieS4gOS4quWug+S7rOmDvei/mOWcqOeahOaXtumXtOOAguWPquacieS9oOayoeacieeahOi9puS8muWbnuadpeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493280,
+      "from_base64": "IumWi+WVnyI=",
+      "to_base64": "IuW8gOWQryI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493312,
+      "from_base64": "IuW4tuWbnuS+hiI=",
+      "to_base64": "IuW4puWbnuadpSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493343,
+      "from_base64": "IuW/mOaOieWug+WAkSI=",
+      "to_base64": "IuW/mOaOieWug+S7rCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493404,
+      "from_base64": "IueUqOaWvOS9oOS4jeaDs+W4tuWbnueahOi7iuiIh+WBnOi7iuWgtOOAgiI=",
+      "to_base64": "IueUqOS6juS9oOS4jeaDs+W4puWbnueahOi9puS4juWBnOi9puWcuuOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493468,
+      "from_base64": "IuW/mOaOieWug+WAkSI=",
+      "to_base64": "IuW/mOaOieWug+S7rCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493500,
+      "from_base64": "IumBuuWkseeahOi7iiI=",
+      "to_base64": "IumBl+WkseeahOi9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493537,
+      "from_base64": "Iuenu+WLlSB7Y2FyfSI=",
+      "to_base64": "Iuenu+WKqCB7Y2FyfSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493584,
+      "from_base64": "IjEg5YCL6LuK5L2N5bey55SoIHt0YWtlbn0g5YCLIg==",
+      "to_base64": "IjEg5Liq6L2m5L2N5bey55SoIHt0YWtlbn0g5LiqIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493655,
+      "from_base64": "Intjb3VudH0g5YCL6LuK5L2N5bey55SoIHt0YWtlbn0g5YCLIg==",
+      "to_base64": "Intjb3VudH0g5Liq6L2m5L2N5bey55SoIHt0YWtlbn0g5LiqIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493761,
+      "from_base64": "IueEoeazleS9v+eUqCI=",
+      "to_base64": "IuaXoOazleS9v+eUqCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493792,
+      "from_base64": "IuW3sumgkOeVmSI=",
+      "to_base64": "IuW3sumihOeVmSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493826,
+      "from_base64": "Iue1puS9oOeahCB7Y2FyfSI=",
+      "to_base64": "Iue7meS9oOeahCB7Y2FyfSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493857,
+      "from_base64": "IuS4jeenu+WLlSI=",
+      "to_base64": "IuS4jeenu+WKqCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493907,
+      "from_base64": "IuWKh+aDheiuk+mAmei8m+i7iueVmeWcqOmAmeijoeOAgiI=",
+      "to_base64": "IuWJp+aDheiuqei/mei+hui9pueVmeWcqOi/memHjOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1493994,
+      "from_base64": "Iuenu+WIsOmAmeijoSI=",
+      "to_base64": "Iuenu+WIsOi/memHjCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494026,
+      "from_base64": "IuS6pOaPmyI=",
+      "to_base64": "IuS6pOaNoiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494101,
+      "from_base64": "IuiIhyB7Y2FyfSDkuqTmj5vvvJ/lroPmnIPnp7vliLAge2dhcmFnZX0g55qEIHtzcGFjZX0g6Jmf6LuK5L2N44CCIg==",
+      "to_base64": "IuS4jiB7Y2FyfSDkuqTmjaLvvJ/lroPkvJrnp7vliLAge2dhcmFnZX0g55qEIHtzcGFjZX0g5Y+36L2m5L2N44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494187,
+      "from_base64": "IuWug+eahOi7iuW6qyI=",
+      "to_base64": "IuWug+eahOi9puW6kyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494231,
+      "from_base64": "Iuato+WcqOW4tuWbnuS+hi4uLiI=",
+      "to_base64": "Iuato+WcqOW4puWbnuadpS4uLiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494271,
+      "from_base64": "Iuiri+eojeWAmeOAgiI=",
+      "to_base64": "Iuivt+eojeWAmeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494325,
+      "from_base64": "IumCo+i8m+i7iuW3suS4jeWcqOmCo+ijoeOAgiI=",
+      "to_base64": "IumCo+i+hui9puW3suS4jeWcqOmCo+mHjOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494388,
+      "from_base64": "Iuiri+WFiOS4i+i7iuOAgiI=",
+      "to_base64": "Iuivt+WFiOS4i+i9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494450,
+      "from_base64": "IumBiuaIsuaLkue1leS6hu+8jOaykuacieenu+WLleS7u+S9lei7iuOAgiI=",
+      "to_base64": "Iua4uOaIj+aLkue7neS6hu+8jOayoeacieenu+WKqOS7u+S9lei9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494550,
+      "from_base64": "IntjYXJ9IOW3suS6pOaPm+WIsCB7Z2FyYWdlfSDnmoQge3NwYWNlfSDomZ/ou4rkvY3jgIIi",
+      "to_base64": "IntjYXJ9IOW3suS6pOaNouWIsCB7Z2FyYWdlfSDnmoQge3NwYWNlfSDlj7fovabkvY3jgIIi"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494655,
+      "from_base64": "IntjYXJ9IOWcqCB7Z2FyYWdlfSDnmoQge3NwYWNlfSDomZ/ou4rkvY3jgIIi",
+      "to_base64": "IntjYXJ9IOWcqCB7Z2FyYWdlfSDnmoQge3NwYWNlfSDlj7fovabkvY3jgIIi"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494719,
+      "from_base64": "Iui7iuW6qyI=",
+      "to_base64": "Iui9puW6kyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494776,
+      "from_base64": "Iuato+WcqOW4tuWbnuesrCB7bnVtYmVyfSDovJvvvIzlhbEge2NvdW50fSDovJsuLi4i",
+      "to_base64": "Iuato+WcqOW4puWbnuesrCB7bnVtYmVyfSDovobvvIzlhbEge2NvdW50fSDovoYuLi4i"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494850,
+      "from_base64": "IjEg6Lyb6LuK5bey5Zue5L6G44CCIg==",
+      "to_base64": "IjEg6L6G6L2m5bey5Zue5p2l44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494903,
+      "from_base64": "Intjb3VudH0g6Lyb6LuK5bey5Zue5L6G44CCIg==",
+      "to_base64": "Intjb3VudH0g6L6G6L2m5bey5Zue5p2l44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1494974,
+      "from_base64": "Intjb3VudH0g6Lyb54Sh5rOV5bi25Zue44CCIg==",
+      "to_base64": "Intjb3VudH0g6L6G5peg5rOV5bim5Zue44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495064,
+      "from_base64": "IueEoeazleWvq+WFpeaqlOahiO+8jOaykuacieWCmeS7veS7u+S9lei7iuOAgiI=",
+      "to_base64": "IuaXoOazleWGmeWFpeaho+ahiO+8jOayoeacieWkh+S7veS7u+S9lei9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495139,
+      "from_base64": "IuW3suWCmeS7vSAxIOi8m+i7iuOAgiI=",
+      "to_base64": "IuW3suWkh+S7vSAxIOi+hui9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495198,
+      "from_base64": "IuW3suWCmeS7vSB7Y291bnR9IOi8m+i7iuOAgiI=",
+      "to_base64": "IuW3suWkh+S7vSB7Y291bnR9IOi+hui9puOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495289,
+      "from_base64": "IumBiuaIsuWwmuacqua6luWCmeWlve+8jOiri+eojeW+jOWGjeippuOAgiI=",
+      "to_base64": "Iua4uOaIj+WwmuacquWHhuWkh+Wlve+8jOivt+eojeWQjuWGjeivleOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495392,
+      "from_base64": "IuW3sueCuiB7Y2FyfSDpoJDnlZnvvJp7Z2FyYWdlfSDnmoQge3NwYWNlfSDomZ/ou4rkvY3jgIIi",
+      "to_base64": "IuW3suS4uiB7Y2FyfSDpooTnlZnvvJp7Z2FyYWdlfSDnmoQge3NwYWNlfSDlj7fovabkvY3jgIIi"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495521,
+      "from_base64": "IuS4jeWGjeeCuiB7Y2FyfSDpoJDnlZnvvJp7Z2FyYWdlfSDnmoQge3NwYWNlfSDomZ/ou4rkvY3jgIIi",
+      "to_base64": "IuS4jeWGjeS4uiB7Y2FyfSDpooTnlZnvvJp7Z2FyYWdlfSDnmoQge3NwYWNlfSDlj7fovabkvY3jgIIi"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495616,
+      "from_base64": "Iuato+WcqOW4tuWbnuS9oOeahOi7ii4uLiI=",
+      "to_base64": "Iuato+WcqOW4puWbnuS9oOeahOi9pi4uLiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495660,
+      "from_base64": "Iuenu+WLleS4rS4uLiI=",
+      "to_base64": "Iuenu+WKqOS4rS4uLiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495689,
+      "from_base64": "Iui7iuW6qyI=",
+      "to_base64": "Iui9puW6kyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495710,
+      "from_base64": "Iui7iui8myI=",
+      "to_base64": "Iui9pui+hiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495757,
+      "from_base64": "IuiIuemauyI=",
+      "to_base64": "IuiIueWPqiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495779,
+      "from_base64": "IuWDueagvCI=",
+      "to_base64": "IuS7t+agvCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495872,
+      "from_base64": "IuWwmueEoeWPr+ioreWumueahOmgheebruOAgiI=",
+      "to_base64": "IuWwmuaXoOWPr+iuvuWumueahOmhueebruOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1495923,
+      "from_base64": "Iuiri+eojeWAmS4uLiI=",
+      "to_base64": "Iuivt+eojeWAmS4uLiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496074,
+      "from_base64": "IuaJi+apn+S4iueahCBWaWNlR2FyYWdlIEFwcCDpnIDopoEgVklTRSDnmoQgTHVhdSDohbPmnKzvvIh2aXNlLWx1YXUuYXNp77yMVklTRSDpoJDoqK3lronoo53nmoTkuIDpg6jliIbvvInjgIIi",
+      "to_base64": "IuaJi+acuuS4iueahCBWaWNlR2FyYWdlIEFwcCDpnIDopoEgVklTRSDnmoQgTHVhdSDohJrmnKzvvIh2aXNlLWx1YXUuYXNp77yMVklTRSDpooTorr7lronoo4XnmoTkuIDpg6jliIbvvInjgIIi"
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496210,
+      "from_base64": "IuWKoOWFpeacgOaEmyI=",
+      "to_base64": "IuWKoOWFpeacgOeIsSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496254,
+      "from_base64": "IuW+nuacgOaEm+enu+mZpCI=",
+      "to_base64": "IuS7juacgOeIseenu+mZpCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496283,
+      "from_base64": "Iui7iui8myI=",
+      "to_base64": "Iui9pui+hiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496319,
+      "from_base64": "IuW3suW/mOaOieWug+WAkeOAgiI=",
+      "to_base64": "IuW3suW/mOaOieWug+S7rOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496353,
+      "from_base64": "IjEg5bqn5YGc6LuK5aC0Ig==",
+      "to_base64": "IjEg5bqn5YGc6L2m5Zy6Ig=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496390,
+      "from_base64": "Intjb3VudH0g5bqn5YGc6LuK5aC0Ig==",
+      "to_base64": "Intjb3VudH0g5bqn5YGc6L2m5Zy6Ig=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496438,
+      "from_base64": "IntjYXJzfeiIh3tsb3RzfSI=",
+      "to_base64": "IntjYXJzfeS4jntsb3RzfSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496497,
+      "from_base64": "IuatpOWtmOaqlOe8uuWwkXt3aGF0feOAgiI=",
+      "to_base64": "IuatpOWtmOaho+e8uuWwkXt3aGF0feOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496566,
+      "from_base64": "IuatpOWtmOaqlOe8uuWwkXt3aGF0feOAgiI=",
+      "to_base64": "IuatpOWtmOaho+e8uuWwkXt3aGF0feOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496654,
+      "from_base64": "IlZpY2VHYXJhZ2UgQXBwIOeahOi7iui8m+WIhumggeWPr+S7peW4tuWbnuWug+OAgiI=",
+      "to_base64": "IlZpY2VHYXJhZ2UgQXBwIOeahOi9pui+huWIhumhteWPr+S7peW4puWbnuWug+OAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496768,
+      "from_base64": "IlZpY2VHYXJhZ2UgQXBwIOeahOi7iui8m+WIhumggeWPr+S7peW4tuWbnuWug+WAkeOAgiI=",
+      "to_base64": "IlZpY2VHYXJhZ2UgQXBwIOeahOi9pui+huWIhumhteWPr+S7peW4puWbnuWug+S7rOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496846,
+      "from_base64": "Iue8uuWwkSAxIOi8m+i7iiI=",
+      "to_base64": "Iue8uuWwkSAxIOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496896,
+      "from_base64": "Iue8uuWwkSB7Y291bnR9IOi8m+i7iiI=",
+      "to_base64": "Iue8uuWwkSB7Y291bnR9IOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496945,
+      "from_base64": "IuW4tuWbnnt3aGF0fSI=",
+      "to_base64": "IuW4puWbnnt3aGF0fSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1496981,
+      "from_base64": "Iue8uuWwkSAxIOW6p+WBnOi7iuWgtCI=",
+      "to_base64": "Iue8uuWwkSAxIOW6p+WBnOi9puWcuiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497033,
+      "from_base64": "Iue8uuWwkSB7Y291bnR9IOW6p+WBnOi7iuWgtCI=",
+      "to_base64": "Iue8uuWwkSB7Y291bnR9IOW6p+WBnOi9puWcuiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497084,
+      "from_base64": "Iue8uuWwkSAxIOi8m+i7iiI=",
+      "to_base64": "Iue8uuWwkSAxIOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497130,
+      "from_base64": "Iue8uuWwkSB7Y291bnR9IOi8m+i7iiI=",
+      "to_base64": "Iue8uuWwkSB7Y291bnR9IOi+hui9piI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497210,
+      "from_base64": "IueEoeazleW4tuWbnu+8muS4jeefpemBk+Wug+eahOWkluingOOAgiI=",
+      "to_base64": "IuaXoOazleW4puWbnu+8muS4jeefpemBk+Wug+eahOWkluinguOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497312,
+      "from_base64": "IueEoeazleW4tuWbnu+8muS4jeefpemBk+Wug+WAkeeahOWkluingOOAgiI=",
+      "to_base64": "IuaXoOazleW4puWbnu+8muS4jeefpemBk+Wug+S7rOeahOWkluinguOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497398,
+      "from_base64": "Intjb3VudH0g5YCL5LiN6KGM77ya5aSW6KeA5LiN5piO44CCIg==",
+      "to_base64": "Intjb3VudH0g5Liq5LiN6KGM77ya5aSW6KeC5LiN5piO44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497489,
+      "from_base64": "IuW4tuWbnnt3aGF0fe+8nyI=",
+      "to_base64": "IuW4puWbnnt3aGF0fe+8nyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497553,
+      "from_base64": "IuiLpeiIiui7iuS9jeepuuiRl++8jOWug+acg+WbnuWIsOmCo+ijoeOAgiI=",
+      "to_base64": "IuiLpeaXp+i9puS9jeepuuiRl++8jOWug+S8muWbnuWIsOmCo+mHjOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497653,
+      "from_base64": "IuiIiui7iuS9jeepuuiRl+eahOi7iuacg+WbnuWIsOWOn+S9jeOAgiI=",
+      "to_base64": "IuaXp+i9puS9jeepuuiRl+eahOi9puS8muWbnuWIsOWOn+S9jeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497720,
+      "from_base64": "IuWFjeiyu+OAgiI=",
+      "to_base64": "IuWFjei0ueOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497793,
+      "from_base64": "IuW/mOaOiemAmei8m+i7iu+8n+S5i+W+jOWwseeEoeazleW4tuWbnuOAgiI=",
+      "to_base64": "IuW/mOaOiei/mei+hui9pu+8n+S5i+WQjuWwseaXoOazleW4puWbnuOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1497899,
+      "from_base64": "IuW/mOaOiemAmeW6p+WBnOi7iuWgtO+8n+S5i+W+jOWwseeEoeazleW4tuWbnuOAgiI=",
+      "to_base64": "IuW/mOaOiei/meW6p+WBnOi9puWcuu+8n+S5i+WQjuWwseaXoOazleW4puWbnuOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498017,
+      "from_base64": "IuW/mOaOiemAmeS6m3t3aGF0fe+8n+S5i+W+jOWwseeEoeazleW4tuWbnuOAgiI=",
+      "to_base64": "IuW/mOaOiei/meS6m3t3aGF0fe+8n+S5i+WQjuWwseaXoOazleW4puWbnuOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498088,
+      "from_base64": "Int3aGF0feW3suWbnuS+huOAgiI=",
+      "to_base64": "Int3aGF0feW3suWbnuadpeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498133,
+      "from_base64": "Int3aGF0feW3suWbnuS+huOAgiI=",
+      "to_base64": "Int3aGF0feW3suWbnuadpeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498213,
+      "from_base64": "IjEg6Lyb6LuK5rKS5pyJ56m66LuK5L2N77ya6KuL5YWI6aiw5Ye656m66ZaT5YaN6Kmm44CCIg==",
+      "to_base64": "IjEg6L6G6L2m5rKh5pyJ56m66L2m5L2N77ya6K+35YWI6IW+5Ye656m66Ze05YaN6K+V44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498336,
+      "from_base64": "Intjb3VudH0g6Lyb6LuK5rKS5pyJ56m66LuK5L2N77ya6KuL5YWI6aiw5Ye656m66ZaT5YaN6Kmm44CCIg==",
+      "to_base64": "Intjb3VudH0g6L6G6L2m5rKh5pyJ56m66L2m5L2N77ya6K+35YWI6IW+5Ye656m66Ze05YaN6K+V44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498438,
+      "from_base64": "IjEg6Lyb6LuK54Sh5rOV5bi25Zue44CCIg==",
+      "to_base64": "IjEg6L6G6L2m5peg5rOV5bim5Zue44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498511,
+      "from_base64": "Intjb3VudH0g6Lyb6LuK54Sh5rOV5bi25Zue44CCIg==",
+      "to_base64": "Intjb3VudH0g6L6G6L2m5peg5rOV5bim5Zue44CCIg=="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498581,
+      "from_base64": "IuS7gOm6vOmDveeEoeazleW4tuWbnuOAgiI=",
+      "to_base64": "IuS7gOS5iOmDveaXoOazleW4puWbnuOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498631,
+      "from_base64": "Iui7iui8m+WBnOaUvuaWueWQkSI=",
+      "to_base64": "Iui9pui+huWBnOaUvuaWueWQkSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498667,
+      "from_base64": "Iui7iumgreacneWFpyI=",
+      "to_base64": "Iui9puWktOacneWGhSI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498698,
+      "from_base64": "Iui7iumgreacneWkliI=",
+      "to_base64": "Iui9puWktOacneWkliI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498800,
+      "from_base64": "Iui7iuWcqOS9oOeahOWBnOi7iuWgtOacneWTquWAi+aWueWQkeOAguS4i+asoeWIsOmBlOaZgu+8jOW3suWBnOeahOi7iuacg+i9ieWQkeOAgiI=",
+      "to_base64": "Iui9puWcqOS9oOeahOWBnOi9puWcuuacneWTquS4quaWueWQkeOAguS4i+asoeWIsOi+vuaXtu+8jOW3suWBnOeahOi9puS8mui9rOWQkeOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498911,
+      "from_base64": "IuaUtui1t+eahOi7iumAgeW+gCI=",
+      "to_base64": "IuaUtui1t+eahOi9pumAgeW+gCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498954,
+      "from_base64": "IuacgOi/keeahOi7iuW6qyI=",
+      "to_base64": "IuacgOi/keeahOi9puW6kyI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1498995,
+      "from_base64": "IuS9oOeahOWBnOi7iuWgtOWEquWFiCI=",
+      "to_base64": "IuS9oOeahOWBnOi9puWcuuS8mOWFiCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1499104,
+      "from_base64": "IuaUtui1t+eahOi7iuacg+mAgeWIsOacgOi/keacieepuuS9jeeahOi7iuW6q++8jOS4jeirluaYr+S9oOeahOaIlumBiuaIsueahOOAgiI=",
+      "to_base64": "IuaUtui1t+eahOi9puS8mumAgeWIsOacgOi/keacieepuuS9jeeahOi9puW6k++8jOS4jeiuuuaYr+S9oOeahOaIlua4uOaIj+eahOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1499276,
+      "from_base64": "IuaUtui1t+eahOi7iuWFiOmAgeWIsOS9oOeahOWBnOi7iuWgtO+8jOioreeCuuWEquWFiOeahOmCo+W6p+acgOWFiOOAgiI=",
+      "to_base64": "IuaUtui1t+eahOi9puWFiOmAgeWIsOS9oOeahOWBnOi9puWcuu+8jOiuvuS4uuS8mOWFiOeahOmCo+W6p+acgOWFiOOAgiI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1499368,
+      "from_base64": "IuioreeCuuWEquWFiCI=",
+      "to_base64": "IuiuvuS4uuS8mOWFiCI="
+    },
+    {
+      "path": "plugins/ViceGarage.asi",
+      "offset": 1499516,
+      "from_base64": "Iui7iuW6q+W3suWBnOeUqOOAguiLpeePvuWcqOWtmOaqlO+8jOWBnOWcqOS9oOWBnOi7iuWgtOeahOi7iuacg+mBuuWkseOAguiri+WLv+WtmOaqlOebtOaOpemXnOmWiemBiuaIsu+8m+WOn+WboOimiyB2aXNlLmxvZ+OAgiI=",
+      "to_base64": "Iui9puW6k+W3suWBnOeUqOOAguiLpeeOsOWcqOWtmOaho++8jOWBnOWcqOS9oOWBnOi9puWcuueahOi9puS8mumBl+WkseOAguivt+WLv+WtmOaho+ebtOaOpeWFs+mXrea4uOaIj++8m+WOn+WboOingSB2aXNlLmxvZ+OAgiI="
+    }
+  ]
+}

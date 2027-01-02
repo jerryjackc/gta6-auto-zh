@@ -23,7 +23,7 @@
 - 不占用任何快捷键，只在 **Kerosene 菜单（默认 F4）> Addons > 自动汉化 Auto-ZH** 增加一个页面（没有 Kerosene 时在 ViceHook 菜单里）。
 - 所有被修改的文件第一次修改前都会生成 `*.autozh.bak` 备份，并在 `mods\AutoZh\backups.txt` 记录；菜单里可一键“恢复模组原文件备份”。
 - 支持游戏内从 GitHub 检查并下载最新语言包（`pack/manifest.json` + `pack/packs/*.json`），再用新语言包重新应用。
-- 当前语言包（`2027.01.02.1`）已包含：**Kerosene 0.15.7-alpha 补齐文本（443 条，含新增的 109 条“拦截已知恶意文件 / 恶意软件警告”流程、EngineHook / CNF 冲突提示、剧情任务提示等；已清理 0.15.7 中不存在的 231 条旧词条）**、**VISE 1.3.0 新功能词条（影棚 2D 预览抓取 / 自动抓拍等 47 条）与 Redline 页面词条（共 84 条）**、**Redline 套件 1.1.3（VISE 扩展页 43 处规则 + 手机面板全中文）**、**x3GPS 0.5.0 原生菜单全量中文（148 条）**、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**、**DuoMP 0.4.8 F6 菜单（110 条菜单/状态/错误提示内存补丁 + SHVI 覆盖层中文字体支持）**。此外，**Bank Heist Mod 1.1.6**、**Real Garages VI 0.35.0**、**Homestead 0.6.1**、**Airlift 1.2** 已由模组自身内置简体中文，本语言包不再覆盖它们的文件。
+- 当前语言包（`2027.01.02.2`）已包含：**Kerosene 0.15.7-alpha 补齐文本（443 条，含新增的 109 条“拦截已知恶意文件 / 恶意软件警告”流程、EngineHook / CNF 冲突提示、剧情任务提示等；已清理 0.15.7 中不存在的 231 条旧词条）**、**VISE 1.3.0 新功能词条（影棚 2D 预览抓取 / 自动抓拍等 47 条）与 Redline 页面词条（共 84 条）**、**Redline 套件 1.1.3（VISE 扩展页 43 处规则 + 手机面板全中文）**、**Redline 音频 / Spool 原生快速菜单（Ctrl+F7 设置页 106 条界面文本，173 条规则）**、**ViceGarage 0.6.1 手机应用（内嵌繁体语言资源转简体 + 资源名改为 `LANG_ZH_CN`，126 条）**、**x3GPS 0.5.0 原生菜单全量中文（148 条）**、**Florinida FR 1.0.0（2374 条界面文本 + HUD 中文字体）**、**VIronMan 0.3.0（109 条 HUD/轮盘文本 + 6 对按键提示 + 6 个中文字体）**、**DuoMP 0.4.8 F6 菜单（110 条菜单/状态/错误提示内存补丁 + SHVI 覆盖层中文字体支持）**。此外，**Bank Heist Mod 1.1.6**、**Real Garages VI 0.35.0**、**Homestead 0.6.1**、**Airlift 1.2** 已由模组自身内置简体中文，本语言包不再覆盖它们的文件。
 
 ## 安装
 
@@ -70,7 +70,7 @@
 {
   "schema": 1,
   "name": "GTA6 模组自动汉化语言包",
-  "version": "2027.01.02.1",
+  "version": "2027.01.02.2",
   "files": ["packs/kerosene-addons.json", "packs/vise-ui.json", "packs/redline.json", "packs/x3gps.json"]
 }
 ```
@@ -173,21 +173,25 @@
 - `packs/florinida-fr.json`：Florinida FR 1.0.0 共 2374 条界面文本（UTF-16LE 原位替换，2382 条偏移规则，含完整长句优先去重）+ `FlorinidaHud.renderer` 3 处 ImGui 字体替换为微软雅黑（`msyh.ttc` / `msyhbd.ttc`）；译文数据来自本仓库的 GPL-3.0-or-later 译文对照表（原作者 ItsMK1，GPL-3.0）
 - `packs/ironman.json`：VIronMan 0.3.0 共 109 条 HUD/武器轮盘/扫描器文本 + 6 对 `CLICK`/`RIGHT CLICK` 提示键 + 6 个内嵌字体名改为微软雅黑/等线（127 条偏移规则）；仅包含译文差异，作用于用户自己的官方 0.3.0 文件，原作版权归 ApolloVulpez（All rights reserved），仅供个人本地使用，与本项目无关联或背书
 - `packs/duomp.json`：DuoMP 0.4.8 F6 菜单与 SHVI 覆盖层中文字体支持（`memory_only` 内存补丁）
+- `packs/vicegarage.json`：ViceGarage 0.6.1 手机应用（`plugins/ViceGarage.asi`，126 条偏移规则：内嵌 `LANG_ZH_TW` 资源名等长改为 `LANG_ZH_CN`，RT_RCDATA 内 134 条 JSON 译文中 125 条繁转简，其余 9 条繁简同形）——简中游戏（`zh-hans`/`zh-cn`）直接命中内嵌简体资源，不再回退英文；文件长度与偏移不变，备份 `ViceGarage.asi.autozh.bak`
+- `packs/spool-redline.json`：Spool（Redline 音频，`plugins/Spool.asi` 0.47-road.8-diag）原生快速菜单（Ctrl+F7）与设置页 106 条界面文本（分组标题、开关名、说明句、底部按键提示）汉化，173 条偏移规则：在 5 个原字符串区块内紧缩重排译文并填零，同步更新 130 个 8 字节字符串指针与 27 处 RIP 相对代码引用；文件长度不变，备份 `Spool.asi.autozh.bak`
 
 **已由模组官方内置简体中文、不再需要语言包覆盖的模组：**
 
 - **Bank Heist Mod 1.1.6**：`scripts/lib/bhm_words.luau` 自带 244 条文本的简体中文列，设置页可选语言或跟随游戏简中；旧的 `bank-heist.json` 覆盖层已移除（否则会用旧译文覆盖官方译文）。
 - **Real Garages VI 0.35.0**：官方自带 `real_garages_lang_zh.luau`（1618 条）与 Sunshine 手机端 `lang/zh.json`（319 条），并支持游戏简中自动识别；`packs/real-garages-zh.json` 已移除。若手机应用语言仍显示英文，可把官方 `lang/zh.json` 按 `WORDS['zh'] = {...};` 的格式另存为同目录 `lang/zh.js`（网页加载的是 `.js`）。
 - **Homestead 0.6.1**：原生插件内置 12 种语言（含简体中文），跟随系统/游戏语言。
-- **Airlift 1.2**：`scripts/lib/airlift_woorden.luau` 内置 13 种语言（含简体中文），`LANGUAGE = "AUTO"` 跟随游戏语言。
+- **Airlift 1.2**：`scripts/lib/airlift_woorden.luau` 内置 13 种语言（含简体中文），`LANGUAGE = "AUTO"` 跟随游戏语言。它同时依赖 **phone-kit 0.3.0** 运行时（`plugins/phone-kit.asi`、`plugins/PhoneKit/phone-kit-host.exe`、`scripts/phone_kit_runtime.luau`、`scripts/phone_kit/sdk/`）；缺少时进游戏会提示缺少组件、手机里也没有 Airlift 应用。该运行时不属于语言包，请从 phone-kit 官方发布页单独安装。
+- **Real Garages VI 0.35.0 Sunshine 手机端**：手机浏览器界面需要 `scripts/real_garages_phone/sdk/phone.js`（以及同目录 `phone.css`）；该文件缺失时 Sunshine 应用打不开（`real_garages_phone.log` 会写 `cannot read sdk/phone.js`），从官方模组压缩包补回即可，官方 `lang/zh.js` 已是简体。
 - **LeonidaMap**：`mods/LeonidaMap/data/lang/zh.txt` 官方完整中文（en/zh 各 611 键，缺失 0）。
 
 ## 限制（诚实说明）
 
 - 只能自动汉化“有文本入口”的模组：Kerosene Addon 页面、VISE 语言表、可替换的脚本/HTML/配置文本、游戏文本标签。
-- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字），需要作者提供语言接口，或由社区以 `file-patch` / `binary-patch` 方式补充；x3GPS、Florinida FR、VIronMan 已通过 `binary-patch` 完成汉化。
+- 纯二进制中硬编码英文且不经过 Kerosene/VISE 文本查找的模组（例如 Better Exhaust Flames 菜单、CodeTap 叠加提示、Better Speedometer 自绘 HUD 文字），需要作者提供语言接口，或由社区以 `file-patch` / `binary-patch` 方式补充；x3GPS、Florinida FR、VIronMan、ViceGarage、Spool（Redline 音频）已通过 `binary-patch` 完成汉化。
 - Real Garages VI 0.35.0 与 Bank Heist Mod 1.1.6 起官方已内置简体中文，本语言包不再修改它们的文件；其 C++/ASI 插件（rgvi-loadout / rgvi-perf / rgvi-jammer / rgvi-pictures / rgvi-phone）只输出英文日志与底层功能，不在语言表范围内。
-- 原生 C++ 插件（Homestead 0.6.1、Airlift 1.2 等）若官方已内置中文则直接使用官方译文；纯硬编码英文且无语言接口的插件（如 Better Exhaust Flames 菜单、CodeTap 叠加提示、ViceGarage、MFGUnlocker 等）仍需作者提供语言接口，或由社区以 `binary-patch` 方式逐个补充。
+- 原生 C++ 插件（Homestead 0.6.1、Airlift 1.2 等）若官方已内置中文则直接使用官方译文；纯硬编码英文且无语言接口的插件（如 Better Exhaust Flames 菜单、CodeTap 叠加提示、MFGUnlocker、BetterExhaustFlames、VI-CopBlips 等）仍需作者提供语言接口，或由社区以 `binary-patch` 方式逐个补充。
+- Spool（Redline 音频）的汉化为“区块内重排”：把 106 条超长于原文的中文译文压缩到原英文字符串区块容量内，并同步修正全部指针与代码引用；若作者更新 `Spool.asi` 改变字符串或布局，补丁会整体不匹配并跳过（不会破坏文件），需随新版本重做。
 - VISE 1.3.0 自带社区简体中文包（`plugins/locales/zh-CN.json`，本语言包再合入 47 条新功能词条）；VISE 内置训练器/生成器等深层页面仍有部分词条未被社区包翻译（缺失约 280 条），不影响主要菜单与模组页面。
 - `binary-patch` 仅适用于字符串独立的 ASCII/UTF-16LE 文本且中文长度不超过原串；若模组更新改变了字符串或布局，补丁会自动跳过而不会破坏文件。Florinida FR 的译文对照表仍缺 1 条（`Hamlet City`，疑为拼接/地名）以及 236 处属于长句后缀的重复文本（由完整长句条目覆盖）；HUD 中文排版若在特定分辨率下偏宽，属于 FlorinidaHud.renderer 固定布局限制。
 - 版权：`packs/florinida-fr.json` 的译文数据沿用 GPL-3.0-or-later（Florinida FR © ItsMK1，GPL-3.0）；`packs/ironman.json` 仅含译文差异，VIronMan © ApolloVulpez（All rights reserved），仅供用户在本机对自己合法下载的官方 0.3.0 文件做个人使用，请勿分发修改后的 ASI；本项目与两位作者均无关联或背书。
@@ -196,7 +200,7 @@
 
 ### 排障：为什么某模组没自动汉化？
 
-1. 确认使用最新 Release（v1.0.6+，语言包 `2027.01.02.1`）；检查 `mods\AutoZh\pack\manifest.json` 的 `version` 是否最新。旧版压缩包没有 x3GPS 等语言包。
+1. 确认使用最新 Release（v1.0.6+，语言包 `2027.01.02.2`）；检查 `mods\AutoZh\pack\manifest.json` 的 `version` 是否最新。旧版压缩包没有 x3GPS 等语言包。
 2. 检查 `vise.log` 里的 `[AutoZh]` 行：会写明 `语言包 ... 已应用: ...` 与 `跳过 XXX（未检测到 路径）`、`内存补丁 ...` 或 `版本不匹配`。
 3. 确认模组文件位置：
    - x3GPS：`mods\x3GPS.dll`（0.5.0）
@@ -204,7 +208,8 @@
    - VISE：`plugins\vise-menu.asi` + `plugins\locales\zh-CN.json`（1.3.0）
    - VIronMan：`plugins\VIronMan.asi`（0.3.0）
    - Florinida FR：`mods\Florinida FR.dll` + `mods\FlorinidaHud.renderer`（1.0.0）
-   - Redline：`scripts\Redline.luau`（1.1.3）
+   - Redline：`scripts\Redline.luau`（1.1.3）；Redline 音频（Spool）：`plugins\Spool.asi`（0.47-road.8-diag）
+   - ViceGarage：`plugins\ViceGarage.asi`（0.6.1，手机应用界面语言取自该文件内嵌资源）
    - Bank Heist Mod：`scripts\bhm.luau`（1.1.6，官方内置中文）、Real Garages VI：`scripts\lib\real_garages_lang.luau`（0.35.0，官方内置中文）、Homestead 0.6.1、Airlift 1.2（均官方内置中文，无需语言包）
 4. 若从旧版升级：覆盖解压后先启动一次（Auto-ZH 会写入新词条/执行内存补丁），再重启一次或按 ViceHook 重载键让 Kerosene 重新读取 `zh-CN.ini`。
 
@@ -215,7 +220,7 @@
 
 - 下载：Releases 中的 `GTA6AutoZhTool-v2.0.1-rust.zip`（含 exe + pack + 使用说明.txt，无需安装，需要 Windows 10/11）。
 - Gitee 镜像：<https://gitee.com/jerryjackc/gta6-auto-zh>（国内下载/检索更快；工具的“在线更新语言包”会**优先从 Gitee** 拉取 `pack/`，失败再自动回退 GitHub）。
-- 功能：Kerosene 词条注入并设为 zh-CN、VISE 词条合并、Luau 文件补丁（Redline）、x3GPS / Florinida FR / VIronMan 二进制等长替换、
+- 功能：Kerosene 词条注入并设为 zh-CN、VISE 词条合并、Luau 文件补丁（Redline）、x3GPS / Florinida FR / VIronMan / ViceGarage / Spool（Redline 音频）二进制等长替换、
   DuoMP F6 菜单（`duomp.asi` 与 `duomp.dll` 同步修改保持字节一致，启动器仍显示“准备就绪”）+ `shvi_core.dll` 菜单中文字体修复、
   所有被改文件首次修改前自动备份 `*.autozh.bak`、可一键“恢复备份”，可反复运行（已汉化的不会重复改）。
 - 从源码构建：`cd tool-rs && cargo build --release`（需要 Rust 工具链 + MSVC 链接器），产物 `tool-rs/target/release/gta6-auto-zh-tool.exe`，打包时改名为 `GTA6AutoZhTool.exe` 并和 `pack/` 放一起。

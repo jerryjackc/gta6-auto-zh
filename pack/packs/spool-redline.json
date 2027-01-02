@@ -1,0 +1,1050 @@
+{
+  "schema": 1,
+  "type": "binary-patch",
+  "id": "spool-redline-zh",
+  "name": "Spool（Redline 音频）0.47-road.8-diag 简体中文（原生快速菜单二进制补丁）",
+  "description": "把 Spool.asi 里 Redline 套件原生快速菜单（Ctrl+F7）与设置页的 106 条英文界面文本（分组标题、开关标签、说明句、底部按键提示等）在原字符串区块内紧缩重排为简体中文：区块内重新紧凑布局，并同步更新全部 130 个 8 字节字符串指针与 27 处 RIP 相对代码引用，文件长度与节区不变；自动备份为 Spool.asi.autozh.bak。",
+  "detect": [
+    "plugins/Spool.asi"
+  ],
+  "patches": [
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 51701,
+      "from_base64": "Zg==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 51722,
+      "from_base64": "VQ==",
+      "to_base64": "Sw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 51794,
+      "from_base64": "Cg==",
+      "to_base64": "Cw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 51801,
+      "from_base64": "+w==",
+      "to_base64": "/Q=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 51885,
+      "from_base64": "og==",
+      "to_base64": "pA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52382,
+      "from_base64": "vQ==",
+      "to_base64": "sA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52396,
+      "from_base64": "sw==",
+      "to_base64": "qQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52876,
+      "from_base64": "CA==",
+      "to_base64": "Bg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52949,
+      "from_base64": "5g==",
+      "to_base64": "6g=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52971,
+      "from_base64": "Dw==",
+      "to_base64": "EA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 52993,
+      "from_base64": "LA==",
+      "to_base64": "JA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53020,
+      "from_base64": "fg==",
+      "to_base64": "dA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53027,
+      "from_base64": "Og==",
+      "to_base64": "Mw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53049,
+      "from_base64": "lQ==",
+      "to_base64": "iA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53064,
+      "from_base64": "OQ==",
+      "to_base64": "JQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53071,
+      "from_base64": "Ww==",
+      "to_base64": "Tw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53090,
+      "from_base64": "qw==",
+      "to_base64": "mQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53097,
+      "from_base64": "4g==",
+      "to_base64": "zw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53110,
+      "from_base64": "aA==",
+      "to_base64": "ZQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53117,
+      "from_base64": "jg==",
+      "to_base64": "jA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53506,
+      "from_base64": "KA==",
+      "to_base64": "Jg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 53513,
+      "from_base64": "ZQ==",
+      "to_base64": "YA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534192,
+      "from_base64": "Ag==",
+      "to_base64": "Aw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534200,
+      "from_base64": "Bw==",
+      "to_base64": "Cg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534240,
+      "from_base64": "DA==",
+      "to_base64": "EQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534248,
+      "from_base64": "Uw==",
+      "to_base64": "Vw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534256,
+      "from_base64": "Wg==",
+      "to_base64": "Xg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534264,
+      "from_base64": "YA==",
+      "to_base64": "ZQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534272,
+      "from_base64": "ZQ==",
+      "to_base64": "bA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534280,
+      "from_base64": "bA==",
+      "to_base64": "cw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534288,
+      "from_base64": "cA==",
+      "to_base64": "eg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534296,
+      "from_base64": "dg==",
+      "to_base64": "gQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534312,
+      "from_base64": "fA==",
+      "to_base64": "iA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534320,
+      "from_base64": "rQ==",
+      "to_base64": "sA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534328,
+      "from_base64": "tA==",
+      "to_base64": "tw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534336,
+      "from_base64": "ug==",
+      "to_base64": "vg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534344,
+      "from_base64": "wQ==",
+      "to_base64": "xQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534384,
+      "from_base64": "xw==",
+      "to_base64": "zA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534392,
+      "from_base64": "CQ==",
+      "to_base64": "Bg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534400,
+      "from_base64": "Dg==",
+      "to_base64": "DQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534408,
+      "from_base64": "Fg==",
+      "to_base64": "FA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534456,
+      "from_base64": "HA==",
+      "to_base64": "Gw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534464,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534472,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534528,
+      "from_base64": "Zg==",
+      "to_base64": "YA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534536,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534544,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534600,
+      "from_base64": "pg==",
+      "to_base64": "nQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534608,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534616,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534672,
+      "from_base64": "3w==",
+      "to_base64": "zg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534680,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534688,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534744,
+      "from_base64": "GQ==",
+      "to_base64": "CA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534752,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534760,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534816,
+      "from_base64": "YQ==",
+      "to_base64": "RQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534824,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534832,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534888,
+      "from_base64": "nA==",
+      "to_base64": "fA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534896,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534904,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534960,
+      "from_base64": "1A==",
+      "to_base64": "qg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534968,
+      "from_base64": "Xw==",
+      "to_base64": "Ug=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 534976,
+      "from_base64": "Yw==",
+      "to_base64": "WQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535032,
+      "from_base64": "E0A=",
+      "to_base64": "5z8="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535101,
+      "from_base64": "IFN1aXRl",
+      "to_base64": "5aWX5Lu2"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535285,
+      "from_base64": "U1RSRUVU",
+      "to_base64": "6KGX6YGT"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535292,
+      "from_base64": "UVVJRVQAUkFDRQBTSE9XAFN0cmVldCBrZWVwcyB5b3VyIG1peC4gUXVpZXQgaG9sZHMgcG9wcy4gU2hvdyB1bmxvY2tzIG9wdGlvbmFsIGV2ZW50cy4ARklUVEVEAEFNQkVSAEJMVUU=",
+      "to_base64": "5a6J6Z2ZAOernumAnwDlsZXnpLoA6KGX6YGT5L+d55WZ5re36Z+z77yb5a6J6Z2Z5oqR5Yi25Zue54Gr77yb5bGV56S66Kej6ZSB5Y+v6YCJ5LqL5Lu244CCAOWOn+WOggDnkKXnj4A="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535397,
+      "from_base64": "VklPTEVU",
+      "to_base64": "6JOd6Imy"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 535404,
+      "from_base64": "UkVEAEdSRUVOAFdISVRFAFBsYXllciBmbGFtZXMgb25seS4gTml0cm91cyBrZWVwcyBpdHMgYmx1ZSB0aW50LgBOT1JNQUwAU01BTEwATUVESVVNAExBUkdFAFBsYXllciBvbmx5LiBIZWF0LCB0cmFmZmljIGFuZCBmcmFtZSBwcm90ZWN0aW9uIHN0YXkgaW5kZXBlbmRlbnQuAEFVVE8AVE9VUklORwBTUE9SVABDaGFuZ2VzIHRoZSBlbmdpbmUgbG9hZCBibGVuZC4gTm8gY2hhbmdlcyB0byBwb3dlciBvciBnZWFyIHJhdGlvcy4AT0ZGAE9OAE5lYXJieSBieXN0YW5kZXJzIGNhbiByZWFjdCB0byByZXZzLCBwb3BzLCBkcmlmdHMgYW5kIGJ1cm5vdXRzLgBOZWFyYnkgb2ZmaWNlcnMgY2FuIHdhcm4geW91IGFmdGVyIHJlcGVhdGVkIGxvdWQgZXZlbnRzLgBTaG93IG9ubHkuIFJlcXVpcmVzIGEgdmlzaWJsZSB3YXJuaW5nIGFuZCByZXBlYXRlZCBub2lzZS4AU2hvdyBvbmx5LiBTdG9wIGJlc2lkZSB0dW5lZCB0cmFmZmljIGFuZCByZXYsIHRoZW4gcmVsZWFzZSB0aHJlZSB0aW1lcy4AU2hvdyBvbmx5LiBMb3VkIGxpZnQtb2ZmcyBuZWFyIGFuIGVsaWdpYmxlIHVub2NjdXBpZWQgY2FyLgBSZXF1aXJlcyBmaXR0ZWQgTk9TLiBGb2xsb3dzIGJ1cmJsZSBhbmQgZmxhbWUgc3dpdGNoZXMuAEVuZ2luZSByZWZsZWN0aW9ucyBpbiBjb3ZlcmVkIHNwYWNlcy4gQ2hhbmdlcyBhcHBseSBvbiByZXN1bWUuAE9ubHkgZXhhY3Qga25vd24gYWxpYXNlcy4gVW5rbm93biB2ZWhpY2xlcyBrZWVwIG9yaWdpbmFsIGF1ZGlvLg==",
+      "to_base64": "57Sr6ImyAOe6ouiJsgDnu7/oibIA55m96ImyAOS7heeOqeWutueBq+eEsO+8m+awruawlOS/neaMgeiTneiJsuOAggDmoIflh4YA5bCP5Z6LAOS4reWeiwDlpKflnosA5LuF546p5a6255Sf5pWI77yb54Ot6YeP44CB6L2m5rWB5LiO5bin5pWw5L+d5oqk54us56uL44CCAOiHquWKqADlt6HoiKoA6L+Q5YqoAOaUueWPmOW8leaTjui0n+i9vea3t+mfs++8jOS4jeaUueWPmOWKqOWKm+aIlum9v+avlOOAggDlhbPpl60A5byA5ZCvAOmZhOi/kei3r+S6uuS8muWTjeW6lOi9sOayuemXqOOAgeWbnueBq+OAgea8guenu+WSjOeDp+iDjuOAggDpmYTov5Horablr5/lj6/og73lnKjlpJrmrKHlmarpn7PlkI7orablkYrkvaDjgIIA5LuF5bGV56S65qih5byP77yb6ZyA5bey5pyJ6K2m56S65bm25aSa5qyh5Yi26YCg5Zmq6Z+z44CCAOS7heWxleekuuaooeW8j++8m+WcqOaUueijhei9puaXgei9sOayuemXqOW5tuaUtuayueS4ieasoeOAggDku4XlsZXnpLrmqKHlvI/vvJvlnKjlkIjpgILnmoTnqbrovabml4HlpKflo7DmlLbmsrnjgIIA6ZyA5bey6KOF5rCu5rCU77yb6ZqP5Zue54Gr5LiO54Gr54Sw5byA5YWz44CCAOaciemhtuajmuepuumXtOS4reeahOW8leaTjuWbnuWjsO+8m+aBouWkjea4uOaIj+WQjueUn+aViOOAggDku4XljLnphY3nsr7noa7lt7Lnn6XliKvlkI3vvJvmnKrnn6Xovabovobkv53nlZnljp/pn7PmlYjjgIIAMDAwMDExMDAwMTExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536147,
+      "from_base64": "MDAwMDExMDAwMTEx",
+      "to_base64": "AAAAAAAAAAAAAAAA"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536192,
+      "from_base64": "ZQ==",
+      "to_base64": "Zg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536200,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536216,
+      "from_base64": "kw==",
+      "to_base64": "ng=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536224,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536240,
+      "from_base64": "rg==",
+      "to_base64": "tw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536248,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536264,
+      "from_base64": "uQ==",
+      "to_base64": "xA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536272,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536288,
+      "from_base64": "yg==",
+      "to_base64": "1w=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536296,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536312,
+      "from_base64": "2Q==",
+      "to_base64": "5w=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536320,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536336,
+      "from_base64": "6A==",
+      "to_base64": "9w=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536344,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536360,
+      "from_base64": "80Q=",
+      "to_base64": "AUU="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536368,
+      "from_base64": "iw==",
+      "to_base64": "lw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536384,
+      "from_base64": "AA==",
+      "to_base64": "Dg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536392,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536408,
+      "from_base64": "JQ==",
+      "to_base64": "Lg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536416,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536432,
+      "from_base64": "Og==",
+      "to_base64": "Pg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536440,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536456,
+      "from_base64": "SA==",
+      "to_base64": "Tg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536464,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536480,
+      "from_base64": "Xw==",
+      "to_base64": "ZA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536488,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536504,
+      "from_base64": "bw==",
+      "to_base64": "cQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536512,
+      "from_base64": "Gg==",
+      "to_base64": "IQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536528,
+      "from_base64": "fw==",
+      "to_base64": "hA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536536,
+      "from_base64": "lw==",
+      "to_base64": "mg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536552,
+      "from_base64": "qA==",
+      "to_base64": "pw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536560,
+      "from_base64": "lw==",
+      "to_base64": "mg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536576,
+      "from_base64": "tw==",
+      "to_base64": "sQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536584,
+      "from_base64": "lw==",
+      "to_base64": "mg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536600,
+      "from_base64": "xQ==",
+      "to_base64": "vg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536608,
+      "from_base64": "lw==",
+      "to_base64": "mg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536624,
+      "from_base64": "2A==",
+      "to_base64": "0Q=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536632,
+      "from_base64": "6g==",
+      "to_base64": "5A=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536648,
+      "from_base64": "9w==",
+      "to_base64": "8Q=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536656,
+      "from_base64": "6g==",
+      "to_base64": "5A=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536672,
+      "from_base64": "CQ==",
+      "to_base64": "BA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536680,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536696,
+      "from_base64": "Hw==",
+      "to_base64": "Gg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536704,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536720,
+      "from_base64": "MQ==",
+      "to_base64": "Kg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536728,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536752,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536768,
+      "from_base64": "SQ==",
+      "to_base64": "Sg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536776,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536792,
+      "from_base64": "Vg==",
+      "to_base64": "Vw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536800,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536816,
+      "from_base64": "aw==",
+      "to_base64": "Zw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536824,
+      "from_base64": "GA==",
+      "to_base64": "Ew=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536840,
+      "from_base64": "ew==",
+      "to_base64": "eg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536848,
+      "from_base64": "hg==",
+      "to_base64": "hw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536864,
+      "from_base64": "jA==",
+      "to_base64": "jg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536872,
+      "from_base64": "hg==",
+      "to_base64": "hw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536888,
+      "from_base64": "mA==",
+      "to_base64": "mw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536896,
+      "from_base64": "hg==",
+      "to_base64": "hw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536912,
+      "from_base64": "ow==",
+      "to_base64": "qA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536920,
+      "from_base64": "hg==",
+      "to_base64": "hw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536936,
+      "from_base64": "tA==",
+      "to_base64": "tQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536944,
+      "from_base64": "xA==",
+      "to_base64": "wg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536960,
+      "from_base64": "yw==",
+      "to_base64": "yQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536968,
+      "from_base64": "xA==",
+      "to_base64": "wg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536984,
+      "from_base64": "2g==",
+      "to_base64": "1g=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 536992,
+      "from_base64": "xA==",
+      "to_base64": "wg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537008,
+      "from_base64": "8Q==",
+      "to_base64": "6Q=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537016,
+      "from_base64": "xA==",
+      "to_base64": "wg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537032,
+      "from_base64": "/Q==",
+      "to_base64": "+Q=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537040,
+      "from_base64": "xA==",
+      "to_base64": "wg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537056,
+      "from_base64": "Cw==",
+      "to_base64": "DA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537064,
+      "from_base64": "Gw==",
+      "to_base64": "GQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537080,
+      "from_base64": "Iw==",
+      "to_base64": "IA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537088,
+      "from_base64": "Gw==",
+      "to_base64": "GQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537104,
+      "from_base64": "NA==",
+      "to_base64": "LQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537112,
+      "from_base64": "Gw==",
+      "to_base64": "GQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537128,
+      "from_base64": "RA==",
+      "to_base64": "PQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537152,
+      "from_base64": "Wg==",
+      "to_base64": "TQ=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537168,
+      "from_base64": "RW5hYmxl",
+      "to_base64": "5ZCv55So"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537183,
+      "from_base64": "U1VJVEUATGF1bmNoIHBvcHMgKGJyYWtlICsgZ2FzICsgaGFuZGJyYWtlKQBFWEhBVVNUAExpZnQtb2ZmIHBvcHMgYW5kIGFudGktbGFnAFNoaWZ0IHBvcHMAUmV2IGxpbWl0ZXIgcG9wcwBFeGhhdXN0IGJ1cmJsZQBFeGhhdXN0IGZsYW1lcwBCaWcgZmxhbWVzAFRyYWZmaWMgcG9wcwBEb3duc2hpZnQgcmV2LW1hdGNoIGJsaXBzAERSSVZFVFJBSU4ARW5naW5lIHJ1bm5pbmcgc291bmQARW5naW5lIHN0YXJ0cwBMaWZ0IGFuZCBzaGlmdCBhY2NlbnRzAEVsZWN0cmljIG1vdG9ycwBFViBpbnRha2Ugc291bmQAVHVyYm8gd2hpc3RsZSBhbmQgc3Bvb2wARk9SQ0VEIElORFVDVElPTgBCbG93LW9mZiB2YWx2ZQBUdXJibyBmbHV0dGVyAFN1cGVyY2hhcmdlciB3aGluZQBFeGhhdXN0IGhlYXQgZ2xvdwBFWEhBVVNUIEhFQVQASG90IGV4aGF1c3Qgc21va2UAUg==",
+      "to_base64": "5aWX5Lu2AOW8ueWwhOi1t+atpeWbnueBq++8iOWIuei9piArIOayuemXqCArIOaJi+WIue+8iQDmjpLmsJQA5pS25rK55Zue54Gr5LiO5Y+N6L+f5rueAOaNouaMoeWbnueBqwDmlq3msrnpmZDovazlm57ngasA5o6S5rCU5ZKV5Zmc5aOwAOaOkuawlOeuoeeBq+eEsADlpKfngavnhLAA6L2m5rWB5Zue54GrAOmZjeaho+ihpeayueWbnueBqwDliqjlipvns7vnu58A5byV5pOO6L+Q6L2s5aOwAOW8leaTjuWQr+WKqOWjsADmlLbmsrnkuI7mjaLmjKHpn7PmlYgA55S15Yqo5py65aOwAOeUteWKqOi9pui/m+awlOWjsADmtqHova7llbjlj6vkuI7otbfljosA5by65Yi26L+b5rCUAOazhOWOi+mYgADmtqHova7llpjmjK8A5py65qKw5aKe5Y6L5ZW45Y+rAOaOkuawlOeDrea1qui+ieWFiQDmjpLmsJTng63ph48A6auY5rip5o6S5rCU54Of6Zu+AFJlZGxpbg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537611,
+      "from_base64": "ZGxpbmUgdm9sdW1lAFZPTFVNRQBFbmdpbmUgYW5kIHN0YXJ0cwBQbGF5ZXIgcG9wcw==",
+      "to_base64": "IOmfs+mHjwDpn7Pph48A5byV5pOO5LiO5ZCv5YqoAOeOqeWutui9pui+huWbnueBqw=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 537661,
+      "from_base64": "VHVyYm8gc3Bvb2wAU3VwZXJjaGFyZ2VyAEJsb3ctb2ZmIGFuZCBmbHV0dGVyAERvd25zaGlmdCBibGlwcwBEcml2ZSBtb2RlAERSSVZFAEZsYW1lIGNvbG9yAEZsYW1lIHNpemUARW5naW5lIGNoYXJhY3RlcgBDcm93ZCByZWFjdGlvbnMARVZFTlRTAE5vaXNlIHdhcm5pbmdzAE9uZSBzdGFyIGFmdGVyIHdhcm5pbmcAUmV2IHJlcGxpZXMAUGFya2VkIGFsYXJtcwBOaXRyb3VzIGVmZmVjdHMAREVUQUlMUwBSb29tIHJlZmxlY3Rpb25zAEFkZC1vbiBtYXRjaGluZwBFeGhhdXN0IGNvbXBhdGliaWxpdHkAUmVzdG9yZSBkZWZhdWx0cw==",
+      "to_base64": "5rah6L2u6LW35Y6LAOacuuaisOWinuWOiwDms4TljovkuI7llpjmjK8A6ZmN5qGj6KGl5rK55Zue54GrAOmpvumptuaooeW8jwDpqb7pqbYA54Gr54Sw6aKc6ImyAOeBq+eEsOWkp+WwjwDlvJXmk47lo7Dnur8A5Lq6576k5Y+N5bqUAOS6i+S7tgDlmarpn7PorablkYoA6K2m5ZGK5ZCO5Y2H5LiA5pifAOi9sOayuemXqOWbnuW6lADlgZzmlL7ovabovoborabmiqUA5rCu5rCU5pWI5p6cAOe7huiKggDlrqTlhoXlj43lsIQA6ZmE5Yqg6L2m5Yy56YWNAOaOkuawlOWFvOWuueaApwDmgaLlpI3pu5jorqTorr7nva4AAAAAAAAAAAAAAA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538152,
+      "from_base64": "IFNVSVRF",
+      "to_base64": "5aWX5Lu2"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538190,
+      "from_base64": "SEVMRAAlZA==",
+      "to_base64": "5L+d5oyBAA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538198,
+      "from_base64": "JQBDT05GSVJNAFJFU0VUAAA=",
+      "to_base64": "ZCUlAOehruiupADph43nva4="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538228,
+      "from_base64": "U2VsZWN0IGFnYWluIHRvIHJlc2V0IGFsbCBzZXR0aW5ncy4AUmVkbGluZSBpcyBvZmYuIFlvdXIgY2hvaWNlcyBhcmUga2VwdC4AQWxsIFJlZGxpbmUgYXVk",
+      "to_base64": "5YaN5qyh6YCJ5oup6YeN572u5YWo6YOo6K6+572u44CCAFJlZGxpbmUg5bey5YWz6Zet77yM5L2g55qE6YCJ5oup5Lya5L+d55WZ44CCAOWFqOmDqCBSZWRs"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538319,
+      "from_base64": "by4=",
+      "to_base64": "bmU="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538322,
+      "from_base64": "TGVmdCAvIHJpZ2h0IGFkanVzdHMuIFNlbGVjdCByZXN0b3JlcyAx",
+      "to_base64": "6Z+z6aKR44CC5bem5Y+z6LCD5pW077yM6YCJ5oup5oGi5aSNIDEw"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538362,
+      "from_base64": "MCUuAExlZnQgLyByaWdodCBhZGp1c3RzIHZvbHVtZS4gU2VsZWN0IHJlc3RvcmVzIDEwMCUuAFJlcXVpcmVzIEV4aGF1c3QgZmxhbWVzLiBQb3BzIHN0YXkgaW5kZXBlbmRlbnQuAE9wdGlvbmFsIGFpciBzb3VuZCB1bmRlciBsb2FkLiBNb3RvciB0b25lcyBzdGF5IGluZGVwZW5kZW50LgBFbmFibGUgRWxlY3RyaWMgbW90b3JzIHRvIGhlYXIgdGhlIG9wdGlvbmFsIGludGFrZS4AU2hhcmU6IGhvbGQgUmVkbGluZSBleGhhdXN0IGFuZCB0dXJibyBlZmZlY3RzIGZvciBhbm90aGVyIG1vZC4ARnVsbDogdXNlIHlvdXIgUmVkbGluZSBjaG9pY2VzIA==",
+      "to_base64": "JeOAggDlt6blj7PosIPmlbTpn7Pph4/vvIzpgInmi6nmgaLlpI0gMTAwJeOAggDpnIDlvIDlkK/mjpLmsJTnrqHngavnhLDvvJvlm57ngavkv53mjIHni6znq4vjgIIA5Y+v6YCJ77ya6auY6LSf6L296L+b5rCU5aOw77yb55S15Yqo5py65aOw5L+d5oyB54us56uL44CCAOmcgOW8gOWQr+eUteWKqOacuuWjsOS7peWQrOWIsOWPr+mAiei/m+awlOWjsOOAggDlhbHkuqvvvJrkuLrlhbbku5bmqKHnu4Torqnlh7ogUmVkbGluZSDmjpLmsJTkuI7mtqHova7jgIIA5a6M5YWo77ya5YW25LuW5qih57uE55Sf5pWI5pe25LuN55So5L2g55qEIFJlZGxpbg=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538673,
+      "from_base64": "dmVuIGlmIGFub3RoZXIgbW9kIGlzIGFjdGl2ZS4AQXV0bzo=",
+      "to_base64": "IOiuvue9ruOAggDoh6rliqjvvJrmo4DmtYvliLAgS1pJT1g="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538709,
+      "from_base64": "c2hhcmUgZXhoYXVzdCBhbmQgdHVyYm8gd2hlbiBLWklPWCBpcw==",
+      "to_base64": "5pe25YWx5Lqr5o6S5rCU5LiO5rah6L2u44CCAOajgOa1i+WIsA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538747,
+      "from_base64": "ZGV0ZWN0ZWQuAEtaSU9YIGRldGVjdGVkLiBIRUxEIGVmZmVjdHMgc3RheSBzYXZlZC4AU2hhcmluZyBleGhhdXN0IGFuZCB0dXJiby4gSEVMRCBlZmZlY3RzIHN0YXkgc2F2ZWQuAENsb3NlIHRvIGFwcGx5IGNoYW5nZXMuIFRoZSBnYW1lIHN0YXlzIGxpdmUuAENoYW5nZXMgYXBwbHkgd2hlbiB5b3UgcmVzdW1lLgBBcnJvd3Mg",
+      "to_base64": "S1pJT1jjgILlt7Lkv53mjIHnmoTmlYjmnpzku43kv53lrZjjgIIA5q2j5Zyo5YWx5Lqr5o6S5rCU5LiO5rah6L2u44CC5bey5L+d5oyB55qE5pWI5p6c5LuN5L+d5a2Y44CCAOWFs+mXreWNs+W6lOeUqOabtOaUue+8m+a4uOaIj+S/neaMgeWunuaXtuOAggDmgaLlpI3muLjmiI/lkI7lupTnlKjmm7TmlLnjgIIA5pa55ZCR6ZSu"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538935,
+      "from_base64": "TW92ZSAvIGFkanVzdA==",
+      "to_base64": "56e75YqoL+iwg+aVtA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538954,
+      "from_base64": "IEVudGVy",
+      "to_base64": "5Zue6L2m"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538962,
+      "from_base64": "IFNlbGVjdA==",
+      "to_base64": "6YCJ5oupIA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 538974,
+      "from_base64": "ICBCYWNrc3BhY2UgICBDbG9zZQBELXBhZCAvIHN0aWNrICAgTW92ZQ==",
+      "to_base64": "6YCA5qC8ICDlhbPpl60A5Y2B5a2X6ZSuL+aRh+adhiAg56e75YqoIA=="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 539019,
+      "from_base64": "ICBY",
+      "to_base64": "WC9B"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 539023,
+      "from_base64": "LyBBICAgU2VsZWN0",
+      "to_base64": "IOmAieaLqSAgICAg"
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 539036,
+      "from_base64": "ICAgICAgQ2lyY2xlIC8gQiAgIEJhY2s=",
+      "to_base64": "5ZyG5ZyIL0IgIOi/lOWbngDlhbHkuqs="
+    },
+    {
+      "path": "plugins/Spool.asi",
+      "offset": 539060,
+      "from_base64": "U0hBUkUARlVMTA==",
+      "to_base64": "5a6M5pW0AAAAAA=="
+    }
+  ]
+}
